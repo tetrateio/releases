@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "product": "router",
+  "latest": {
+    "stable": null,
+    "prerelease": "v0.2.0-alpha.5"
+  },
+  "versions": [
+    {
+      "version": "v0.2.0-alpha.5",
+      "prerelease": true,
+      "publishedAt": "2026-12-06T09:44:31.478156Z",
+      "manifest": "v0.2.0-alpha.5.json"
+    }
+  ]
+}
