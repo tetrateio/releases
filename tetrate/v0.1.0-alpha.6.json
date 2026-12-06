@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "product": "tetrate",
+  "version": "v0.1.0-alpha.6",
+  "prerelease": true,
+  "publishedAt": "2026-12-06T07:22:07.808072Z",
+  "source": {
+    "repo": "tetrateio/cli",
+    "tag": "v0.1.0-alpha.6",
+    "commit": "f184b13c215fb09584ebdc08e7c77ecb5591f15c",
+    "publishedAt": "2026-12-06T07:13:55Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/cli/.github/workflows/release.yml@refs/tags/v0.1.0-alpha.6"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/tetrate/v0.1.0-alpha.6",
+  "assets": [
+    {
+      "name": "tetrate-v0.1.0-alpha.6-darwin-arm64",
+      "platform": "darwin-arm64",
+      "sha256": "80b3438e45f22d7056d7b9fd5db1211eee7b9d0430bbbeddb0e731cfc360a283",
+      "size": 19496562,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-darwin-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-darwin-arm64.sigstore.json"
+    },
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-amd64",
+      "platform": "linux-amd64",
+      "sha256": "60d4eb14d7905a2d4aeff041a2616224968a46eb12f201d84d0c5a7613864d05",
+      "size": 20246688,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64.sigstore.json"
+    },
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-arm64",
+      "platform": "linux-arm64",
+      "sha256": "15d8c39b0a7ada56246a1d376a614604311afd9946f7174ded5982f2f311fe5e",
+      "size": 18940064,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64.sigstore.json"
+    }
+  ],
+  "packages": [
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-amd64.deb",
+      "platform": "linux-amd64",
+      "format": "deb",
+      "sha256": "c683284ff8fe71a74d5e216a635a7527cdec2e5d2299a990c3ca48e4eea9b3c7",
+      "size": 7715100,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64.deb",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64.deb.sigstore.json"
+    },
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-amd64.rpm",
+      "platform": "linux-amd64",
+      "format": "rpm",
+      "sha256": "b7ac1acd4329584dfb4977fd1ed9d71730d055ce4d3ce52443f608041f3e6f3a",
+      "size": 7933245,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64.rpm",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-amd64.rpm.sigstore.json"
+    },
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-arm64.deb",
+      "platform": "linux-arm64",
+      "format": "deb",
+      "sha256": "2c64645e085a0e47d5f28ca44948d3a436b84650c71172371907da70c6ecc360",
+      "size": 6980976,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64.deb",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64.deb.sigstore.json"
+    },
+    {
+      "name": "tetrate-v0.1.0-alpha.6-linux-arm64.rpm",
+      "platform": "linux-arm64",
+      "format": "rpm",
+      "sha256": "a07fcb98f200245b2938f7f56113b1358579f9a86e299c6e119dfc287f96891f",
+      "size": 7182068,
+      "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64.rpm",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/tetrate-v0.1.0-alpha.6-linux-arm64.rpm.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/tetrate/v0.1.0-alpha.6/LICENSE"
+  }
+}
