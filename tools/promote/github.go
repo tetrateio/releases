@@ -109,6 +109,10 @@ func (g *GitHub) ReleaseByTag(ctx context.Context, repo, tag string) (Release, e
 // ReleaseByTagAny finds a release by tag, drafts included, which the tags
 // endpoint does not return.
 func (g *GitHub) ReleaseByTagAny(ctx context.Context, repo, tag string) (*Release, error) {
+	return g.releaseByTagAny(ctx, repo, tag, false)
+}
+
+func (g *GitHub) releaseByTagAny(ctx context.Context, repo, tag string, strict bool) (*Release, error) {
 	for page := 1; page <= 20; page++ {
 		var rs []Release
 		if err := g.do(ctx, http.MethodGet, fmt.Sprintf("%s/repos/%s/releases?per_page=100&page=%d", g.API, repo, page), "application/vnd.github+json", nil, "", &rs); err != nil {
@@ -122,6 +126,9 @@ func (g *GitHub) ReleaseByTagAny(ctx context.Context, repo, tag string) (*Releas
 		if len(rs) < 100 {
 			return nil, nil
 		}
+	}
+	if strict {
+		return nil, fmt.Errorf("release lookup exceeded 20 pages")
 	}
 	return nil, nil
 }

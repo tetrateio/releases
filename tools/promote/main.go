@@ -3,8 +3,8 @@
 // It downloads the release from the product's private source repository,
 // verifies every file against the checksums and the exact sigstore signer
 // in products.json, creates the release here as a draft with the same
-// files, commits the manifest and the index, and then publishes the
-// release on that commit. Run it in a clean checkout of main:
+// files and commits the manifest and index. Router publishes the release
+// before pushing the index. Run it in a clean checkout of main:
 //
 //	go run ./tools/promote -product tetrate -tag v0.1.0-alpha.3
 //
@@ -30,6 +30,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"golang.org/x/mod/semver"
 )
 
 func main() {
@@ -111,6 +113,9 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		files = append(files, pk.Name)
 	}
 	files = append(files, p.ExtraFileNames(tag)...)
+	if name == "router" {
+		files = append(files, "LICENSE")
+	}
 	files = append(files, p.Checksums)
 	var want []string
 	for _, f := range files {
@@ -156,6 +161,9 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		fmt.Printf("Verified %s: signed by %s\n", f, identity)
 	}
 
+	if name == "router" {
+		src.Prerelease = src.Prerelease || semver.Prerelease(tag) != ""
+	}
 	m, err := buildManifest(p, name, repo, tag, src, commit, work, time.Now().UTC())
 	if err != nil {
 		return err
@@ -172,6 +180,10 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		fmt.Println(string(out))
 		fmt.Println("Dry run: nothing changed.")
 		return nil
+	}
+
+	if name == "router" {
+		return promoteRouter(ctx, gh, dir, repo, name, tag, commit, src, p, work, want, mPath, m, idx)
 	}
 
 	// Draft first, so the files exist before the index points at them.
@@ -264,13 +276,16 @@ func buildManifest(p Product, name, repo, tag string, src Release, commit, work 
 		SchemaVersion: 1,
 		Product:       name,
 		Version:       tag,
-		Prerelease:    src.Prerelease,
+		Prerelease:    src.Prerelease || (name == "router" && semver.Prerelease(tag) != ""),
 		PublishedAt:   now,
 		Source:        Source{Repo: p.Source, Tag: tag, Commit: commit, PublishedAt: src.PublishedAt.UTC()},
 		Signer:        Signer{Issuer: p.Signature.Issuer, Identity: p.Identity(tag)},
 		Release:       fmt.Sprintf("https://github.com/%s/releases/tag/%s%s", repo, p.TagPrefix, tag),
 		Checksums:     FileRef{Name: p.Checksums, URL: base + p.Checksums, Bundle: base + p.BundleName(p.Checksums)},
 		License:       FileRef{Name: "LICENSE", URL: base + "LICENSE"},
+	}
+	if name == "router" {
+		m.License.Bundle = base + p.BundleName("LICENSE")
 	}
 	for _, pl := range p.Platforms {
 		f := p.AssetName(tag, pl)

@@ -110,3 +110,7 @@ The repositories list every stable release of a product that has packages, or ev
 ## License
 
 The binaries are licensed under the Tetrate binary license. See [LICENSE](LICENSE).
+
+### Known limits
+
+Router promotion does not resume an interrupted run automatically. It refuses an existing release, draft, or tag. Inspect the release, tag, local commit, and origin/main before recovering manually. A failure after publication can leave a public release without an index entry. A failed or ambiguous push leaves the local commit in place. The tool checks origin/main after a push error and reports whether the commit is present. It does not persist a recovery record or perform a verified resume.

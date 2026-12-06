@@ -38,6 +38,8 @@ func TestRouterPromotion(t *testing.T) {
 	}{
 		{name: "success", tag: tag, releaseTag: tag},
 		{name: "missing", tag: tag, releaseTag: tag, missing: "catalog.json", want: "has no catalog.json"},
+		{name: "missing license", tag: tag, releaseTag: tag, missing: "LICENSE", want: "has no LICENSE"},
+		{name: "missing license bundle", tag: tag, releaseTag: tag, missing: "LICENSE.sigstore.json", want: "has no LICENSE.sigstore.json"},
 		{name: "checksum", tag: tag, releaseTag: tag, badSum: "catalog.json", want: "catalog.json does not match"},
 		{name: "identity", tag: tag, releaseTag: tag, badIdentity: "catalog.json", want: "signature of catalog.json does not verify"},
 		{name: "draft", tag: tag, releaseTag: tag, draft: true, want: "is a draft"},
@@ -69,6 +71,7 @@ done
 			}
 			t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 			contents := map[string]string{}
+			files := append(append([]string{}, files...), "LICENSE")
 			var sums strings.Builder
 			for _, f := range files {
 				contents[f] = "bytes " + f
@@ -134,7 +137,7 @@ func TestRouterPrerelease(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	m, err := buildManifest(p, "router", "tetrateio/releases", tag, Release{Prerelease: true}, "abc", dir, time.Now())
+	m, err := buildManifest(p, "router", "tetrateio/releases", tag, Release{Prerelease: false}, "abc", dir, time.Now())
 	if err != nil {
 		t.Fatal(err)
 	}
