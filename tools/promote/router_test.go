@@ -173,3 +173,45 @@ func TestRouterPrerelease(t *testing.T) {
 		t.Fatalf("requests: %v", requests)
 	}
 }
+
+// A source release with a platform that products.json does not list is
+// refused before any file is downloaded.
+func TestRouterRefusesUnlistedPlatform(t *testing.T) {
+	dir := t.TempDir()
+	b, err := os.ReadFile("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	b = []byte(strings.Replace(string(b), `"darwin-arm64",
+        "linux-amd64",
+        "linux-arm64"`, `"darwin-arm64",
+        "linux-amd64"`, 1))
+	if err = os.WriteFile(filepath.Join(dir, "products.json"), b, 0644); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte("#!/bin/sh\nexit 0\n"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	tag := "v0.2.0-alpha.6"
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case strings.Contains(r.URL.Path, "/releases/tags/"):
+			json.NewEncoder(w).Encode(Release{Tag: tag, Prerelease: true, Assets: []ReleaseAsset{{Name: "router-" + tag + "-linux-arm64"}}})
+		case strings.Contains(r.URL.Path, "/git/ref/tags/"):
+			fmt.Fprint(w, `{"object":{"sha":"abc","type":"commit"}}`)
+		default:
+			t.Errorf("unexpected request %s", r.URL.Path)
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+	old := githubClient
+	githubClient = func() (*GitHub, error) { return &GitHub{API: server.URL, HTTP: server.Client()}, nil }
+	defer func() { githubClient = old }()
+	err = run(context.Background(), dir, "tetrateio/releases", "router", tag, true)
+	if err == nil || !strings.Contains(err.Error(), "router-"+tag+"-linux-arm64 for platform linux-arm64") {
+		t.Fatalf("got %v", err)
+	}
+}

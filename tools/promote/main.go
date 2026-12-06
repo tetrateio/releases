@@ -28,6 +28,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
@@ -124,6 +125,14 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	byName := map[string]ReleaseAsset{}
 	for _, a := range src.Assets {
 		byName[a.Name] = a
+	}
+	var srcNames []string
+	for n := range byName {
+		srcNames = append(srcNames, n)
+	}
+	sort.Strings(srcNames)
+	if err := p.UnlistedPlatformAsset(tag, srcNames); err != nil {
+		return fmt.Errorf("release %s of %s (products.json, products.%s.platforms): %w", tag, p.Source, name, err)
 	}
 	for _, f := range want {
 		a, ok := byName[f]

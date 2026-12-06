@@ -30,16 +30,19 @@ type PackageRepository struct {
 // Product describes one product: where its releases are built and who signs
 // them.
 type Product struct {
-	Summary    string    `json:"summary"`
-	Source     string    `json:"source"`
-	TagPrefix  string    `json:"tagPrefix"`
-	SourceTag  string    `json:"sourceTag"`
-	Platforms  []string  `json:"platforms"`
-	Asset      string    `json:"asset"`
-	ExtraFiles []string  `json:"extraFiles,omitempty"`
-	Checksums  string    `json:"checksums"`
-	Signature  Signature `json:"signature"`
-	Packages   *Packages `json:"packages,omitempty"`
+	Summary   string   `json:"summary"`
+	Source    string   `json:"source"`
+	TagPrefix string   `json:"tagPrefix"`
+	SourceTag string   `json:"sourceTag"`
+	Platforms []string `json:"platforms"`
+	// StrictPlatforms makes promotion refuse a source release that has a
+	// binary or per-platform file for a platform not in Platforms.
+	StrictPlatforms bool      `json:"strictPlatforms,omitempty"`
+	Asset           string    `json:"asset"`
+	ExtraFiles      []string  `json:"extraFiles,omitempty"`
+	Checksums       string    `json:"checksums"`
+	Signature       Signature `json:"signature"`
+	Packages        *Packages `json:"packages,omitempty"`
 }
 
 // Packages are the Linux packages of each release, one per platform and
@@ -114,6 +117,36 @@ func (p Product) ExtraFileNames(version string) []string {
 		}
 	}
 	return files
+}
+
+// UnlistedPlatformAsset returns an error when StrictPlatforms is set and one
+// of the names matches the binary pattern or a per-platform extra file
+// pattern of version for a platform that is not in Platforms.
+func (p Product) UnlistedPlatformAsset(version string, names []string) error {
+	if !p.StrictPlatforms {
+		return nil
+	}
+	listed := map[string]bool{}
+	for _, pl := range p.Platforms {
+		listed[pl] = true
+	}
+	var res []*regexp.Regexp
+	for _, pattern := range append([]string{p.Asset}, p.ExtraFiles...) {
+		if !strings.Contains(pattern, "{platform}") {
+			continue
+		}
+		q := regexp.QuoteMeta(strings.ReplaceAll(pattern, "{version}", version))
+		q = strings.ReplaceAll(q, regexp.QuoteMeta("{platform}"), "([a-z0-9]+-[a-z0-9_]+)")
+		res = append(res, regexp.MustCompile("^"+q+"$"))
+	}
+	for _, n := range names {
+		for _, re := range res {
+			if m := re.FindStringSubmatch(n); m != nil && !listed[m[1]] {
+				return fmt.Errorf("source release has %s for platform %s, which is not in the platforms of the product in products.json (%v): add the platform there or remove the asset from the source release", n, m[1], p.Platforms)
+			}
+		}
+	}
+	return nil
 }
 
 // BundleName is the sigstore bundle of a file.
