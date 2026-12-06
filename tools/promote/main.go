@@ -50,6 +50,8 @@ func main() {
 	}
 }
 
+var githubClient = newGitHub
+
 func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	products, err := loadProducts(filepath.Join(dir, "products.json"))
 	if err != nil {
@@ -75,13 +77,16 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		return fmt.Errorf("%s exists: %s %s is already promoted. A manifest is never rewritten", mPath, name, tag)
 	}
 
-	gh, err := newGitHub()
+	gh, err := githubClient()
 	if err != nil {
 		return err
 	}
 	src, err := gh.ReleaseByTag(ctx, p.Source, tag)
 	if err != nil {
 		return fmt.Errorf("read release %s of %s: %w", tag, p.Source, err)
+	}
+	if src.Tag != tag {
+		return fmt.Errorf("release tag %q does not match %q", src.Tag, tag)
 	}
 	if src.Draft {
 		return fmt.Errorf("release %s of %s is a draft", tag, p.Source)
@@ -105,6 +110,7 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	for _, pk := range p.PackageFiles(tag) {
 		files = append(files, pk.Name)
 	}
+	files = append(files, p.ExtraFileNames(tag)...)
 	files = append(files, p.Checksums)
 	var want []string
 	for _, f := range files {
@@ -231,7 +237,12 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 			return err
 		}
 	}
-	fmt.Printf("Checked the public downloads of %d files\n", len(m.Assets)+len(m.Packages))
+	for _, f := range m.ExtraFiles {
+		if err := checkPublic(ctx, f.URL, f.SHA256); err != nil {
+			return err
+		}
+	}
+	fmt.Printf("Checked the public downloads of %d files\n", len(m.Assets)+len(m.Packages)+len(m.ExtraFiles))
 	return nil
 }
 
@@ -285,6 +296,18 @@ func buildManifest(p Product, name, repo, tag string, src Release, commit, work 
 		}
 		pk.SHA256, pk.Size, pk.URL, pk.Bundle = sum, fi.Size(), base+pk.Name, base+p.BundleName(pk.Name)
 		m.Packages = append(m.Packages, pk)
+	}
+	for _, f := range p.ExtraFileNames(tag) {
+		path := filepath.Join(work, f)
+		sum, err := fileSHA256(path)
+		if err != nil {
+			return m, err
+		}
+		fi, err := os.Stat(path)
+		if err != nil {
+			return m, err
+		}
+		m.ExtraFiles = append(m.ExtraFiles, ExtraFile{Name: f, SHA256: sum, Size: fi.Size(), URL: base + f, Bundle: base + p.BundleName(f)})
 	}
 	return m, nil
 }

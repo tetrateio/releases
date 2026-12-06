@@ -58,6 +58,12 @@ go run ./tools/promote -product tetrate -tag v0.1.0-alpha.3
 
 The tool downloads the release from the source repository and verifies every file. It creates the release here as a draft with the same files and `LICENSE`, commits the manifest and the index, and publishes the release on that commit. Then it downloads each binary and package anonymously and checks its sha256. It refuses to rewrite a manifest that exists.
 
+### Promote Router
+
+Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to verify a release before promotion. Remove `-dry-run` only when ready to publish. The release includes the Router binaries, catalog, pins, program archives, checksums and their original signature bundles. The signer remains the Router release workflow. The current release supports darwin-arm64 and linux-amd64.
+
+After promotion, installers and clients can fetch a file at `https://github.com/tetrateio/releases/releases/download/router/<version>/<file>`. For example, the binary is `router-v0.2.0-alpha.4-linux-amd64` under `router/v0.2.0-alpha.4/`. Router's installer and tetrate must be updated separately to use these public URLs.
+
 ## Update the Homebrew formula
 
 After a promotion, write the formula of the newest release into a checkout of `tetrateio/homebrew-tap` and push it with a signed commit:

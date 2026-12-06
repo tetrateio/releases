@@ -1,0 +1,171 @@
+package main
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestRouterPromotion(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ps.Products["router"]
+	tag := "v0.2.0-alpha.4"
+	if err := p.CheckTag("v1.2.3-rc-test.1"); err != nil {
+		t.Fatal(err)
+	}
+	files := append([]string{}, p.ExtraFileNames(tag)...)
+	for _, pl := range p.Platforms {
+		files = append(files, p.AssetName(tag, pl))
+	}
+	if len(files) != 22 {
+		t.Fatalf("payloads: %d", len(files))
+	}
+	for _, tc := range []struct {
+		name, missing, badSum, badIdentity string
+		draft                              bool
+		releaseTag, tag, want              string
+	}{
+		{name: "success", tag: tag, releaseTag: tag},
+		{name: "missing", tag: tag, releaseTag: tag, missing: "catalog.json", want: "has no catalog.json"},
+		{name: "checksum", tag: tag, releaseTag: tag, badSum: "catalog.json", want: "catalog.json does not match"},
+		{name: "identity", tag: tag, releaseTag: tag, badIdentity: "catalog.json", want: "signature of catalog.json does not verify"},
+		{name: "draft", tag: tag, releaseTag: tag, draft: true, want: "is a draft"},
+		{name: "wrong tag", tag: tag, releaseTag: "v1.0.0", want: "does not match"},
+		{name: "invalid tag", tag: "v0.2.0/evil", want: "not a release tag"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := t.TempDir()
+			b, err := os.ReadFile("../../products.json")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err = os.WriteFile(filepath.Join(dir, "products.json"), b, 0644); err != nil {
+				t.Fatal(err)
+			}
+			bin := t.TempDir()
+			script := `#!/bin/sh
+bundle=""; identity=""; issuer=""; repo=""; ref=""; trigger=""
+while [ "$#" -gt 0 ]; do
+ case "$1" in
+ --bundle) bundle="$2"; shift;; --certificate-identity) identity="$2"; shift;;
+ --certificate-oidc-issuer) issuer="$2"; shift;; --certificate-github-workflow-repository) repo="$2"; shift;;
+ --certificate-github-workflow-ref) ref="$2"; shift;; --certificate-github-workflow-trigger) trigger="$2"; shift;; esac; shift
+done
+[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.4" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.4" ] && [ "$trigger" = push ]
+`
+			if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte(script), 0755); err != nil {
+				t.Fatal(err)
+			}
+			t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+			contents := map[string]string{}
+			var sums strings.Builder
+			for _, f := range files {
+				contents[f] = "bytes " + f
+				h := sha256.Sum256([]byte(contents[f]))
+				if f == tc.badSum {
+					h = sha256.Sum256([]byte("wrong"))
+				}
+				fmt.Fprintf(&sums, "%x  %s\n", h, f)
+				contents[p.BundleName(f)] = "good"
+			}
+			contents[p.Checksums] = sums.String()
+			contents[p.BundleName(p.Checksums)] = "good"
+			if tc.badIdentity != "" {
+				contents[p.BundleName(tc.badIdentity)] = "wrong"
+			}
+			delete(contents, tc.missing)
+			var server *httptest.Server
+			server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				switch {
+				case strings.Contains(r.URL.Path, "/releases/tags/"):
+					rel := Release{Tag: tc.releaseTag, Draft: tc.draft, Prerelease: true}
+					for f := range contents {
+						rel.Assets = append(rel.Assets, ReleaseAsset{Name: f, URL: server.URL + "/asset/" + f})
+					}
+					json.NewEncoder(w).Encode(rel)
+				case strings.Contains(r.URL.Path, "/git/ref/tags/"):
+					fmt.Fprint(w, `{"object":{"sha":"abc","type":"commit"}}`)
+				case strings.HasPrefix(r.URL.Path, "/asset/"):
+					fmt.Fprint(w, contents[strings.TrimPrefix(r.URL.Path, "/asset/")])
+				default:
+					http.NotFound(w, r)
+				}
+			}))
+			defer server.Close()
+			old := githubClient
+			githubClient = func() (*GitHub, error) { return &GitHub{API: server.URL, HTTP: server.Client()}, nil }
+			defer func() { githubClient = old }()
+			err = run(context.Background(), dir, "tetrateio/releases", "router", tc.tag, true)
+			if tc.want == "" && err != nil {
+				t.Fatal(err)
+			}
+			if tc.want != "" && (err == nil || !strings.Contains(err.Error(), tc.want)) {
+				t.Fatalf("got %v, want %s", err, tc.want)
+			}
+		})
+	}
+}
+
+func TestRouterPrerelease(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ps.Products["router"]
+	tag := "v0.2.0-alpha.4"
+	dir := t.TempDir()
+	files := p.ExtraFileNames(tag)
+	for _, pl := range p.Platforms {
+		files = append(files, p.AssetName(tag, pl))
+	}
+	for _, f := range files {
+		if err := os.WriteFile(filepath.Join(dir, f), []byte(f), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	m, err := buildManifest(p, "router", "tetrateio/releases", tag, Release{Prerelease: true}, "abc", dir, time.Now())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !m.Prerelease || len(m.ExtraFiles) != 20 {
+		t.Fatalf("manifest: %+v", m)
+	}
+	idx := Index{}
+	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease}); err != nil {
+		t.Fatal(err)
+	}
+	if idx.Latest.Stable != nil || idx.Latest.Prerelease == nil {
+		t.Fatalf("latest: %+v", idx.Latest)
+	}
+	var requests []map[string]any
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]any
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Error(err)
+		}
+		requests = append(requests, body)
+		fmt.Fprint(w, `{}`)
+	}))
+	defer server.Close()
+	gh := &GitHub{API: server.URL, HTTP: server.Client()}
+	if _, err := gh.CreateDraft(context.Background(), "x/y", "router/"+tag, "router", "", m.Prerelease); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := gh.Publish(context.Background(), "x/y", 1, "abc", false); err != nil {
+		t.Fatal(err)
+	}
+	if requests[0]["prerelease"] != true || requests[1]["make_latest"] != "false" {
+		t.Fatalf("requests: %v", requests)
+	}
+}

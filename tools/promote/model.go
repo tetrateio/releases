@@ -30,15 +30,16 @@ type PackageRepository struct {
 // Product describes one product: where its releases are built and who signs
 // them.
 type Product struct {
-	Summary   string    `json:"summary"`
-	Source    string    `json:"source"`
-	TagPrefix string    `json:"tagPrefix"`
-	SourceTag string    `json:"sourceTag"`
-	Platforms []string  `json:"platforms"`
-	Asset     string    `json:"asset"`
-	Checksums string    `json:"checksums"`
-	Signature Signature `json:"signature"`
-	Packages  *Packages `json:"packages,omitempty"`
+	Summary    string    `json:"summary"`
+	Source     string    `json:"source"`
+	TagPrefix  string    `json:"tagPrefix"`
+	SourceTag  string    `json:"sourceTag"`
+	Platforms  []string  `json:"platforms"`
+	Asset      string    `json:"asset"`
+	ExtraFiles []string  `json:"extraFiles,omitempty"`
+	Checksums  string    `json:"checksums"`
+	Signature  Signature `json:"signature"`
+	Packages   *Packages `json:"packages,omitempty"`
 }
 
 // Packages are the Linux packages of each release, one per platform and
@@ -100,6 +101,21 @@ func (p Product) PackageFiles(version string) []Package {
 	return out
 }
 
+// ExtraFileNames expands per-platform and version patterns.
+func (p Product) ExtraFileNames(version string) []string {
+	var files []string
+	for _, pattern := range p.ExtraFiles {
+		if strings.Contains(pattern, "{platform}") {
+			for _, platform := range p.Platforms {
+				files = append(files, strings.NewReplacer("{version}", version, "{platform}", platform).Replace(pattern))
+			}
+		} else {
+			files = append(files, strings.ReplaceAll(pattern, "{version}", version))
+		}
+	}
+	return files
+}
+
 // BundleName is the sigstore bundle of a file.
 func (p Product) BundleName(asset string) string {
 	return strings.ReplaceAll(p.Signature.Bundle, "{asset}", asset)
@@ -124,18 +140,19 @@ func (p Product) CheckTag(tag string) error {
 
 // Manifest is <product>/<version>.json. It is written once.
 type Manifest struct {
-	SchemaVersion int       `json:"schemaVersion"`
-	Product       string    `json:"product"`
-	Version       string    `json:"version"`
-	Prerelease    bool      `json:"prerelease"`
-	PublishedAt   time.Time `json:"publishedAt"`
-	Source        Source    `json:"source"`
-	Signer        Signer    `json:"signer"`
-	Release       string    `json:"release"`
-	Assets        []Asset   `json:"assets"`
-	Packages      []Package `json:"packages,omitempty"`
-	Checksums     FileRef   `json:"checksums"`
-	License       FileRef   `json:"license"`
+	SchemaVersion int         `json:"schemaVersion"`
+	Product       string      `json:"product"`
+	Version       string      `json:"version"`
+	Prerelease    bool        `json:"prerelease"`
+	PublishedAt   time.Time   `json:"publishedAt"`
+	Source        Source      `json:"source"`
+	Signer        Signer      `json:"signer"`
+	Release       string      `json:"release"`
+	Assets        []Asset     `json:"assets"`
+	Packages      []Package   `json:"packages,omitempty"`
+	ExtraFiles    []ExtraFile `json:"extraFiles,omitempty"`
+	Checksums     FileRef     `json:"checksums"`
+	License       FileRef     `json:"license"`
 }
 
 // Source is where the release was built.
@@ -160,6 +177,15 @@ type Asset struct {
 	Size     int64  `json:"size"`
 	URL      string `json:"url"`
 	Bundle   string `json:"bundle"`
+}
+
+// ExtraFile is a signed release file without a binary platform role.
+type ExtraFile struct {
+	Name   string `json:"name"`
+	SHA256 string `json:"sha256"`
+	Size   int64  `json:"size"`
+	URL    string `json:"url"`
+	Bundle string `json:"bundle"`
 }
 
 // Package is one Linux package. Format is deb or rpm.

@@ -39,6 +39,37 @@
         "identity": "https://github.com/tetrateio/egd/.github/workflows/release.yml@refs/tags/{version}",
         "trigger": "push"
       }
+    },
+    "router": {
+      "summary": "Router CLI and programs",
+      "source": "tetrateio/router",
+      "tagPrefix": "router/",
+      "sourceTag": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$",
+      "platforms": [
+        "darwin-arm64",
+        "linux-amd64"
+      ],
+      "asset": "router-{version}-{platform}",
+      "extraFiles": [
+        "catalog.json",
+        "pins.json",
+        "core-{version}-{platform}.tar.gz",
+        "decision-{version}-{platform}.tar.gz",
+        "hello-{version}-{platform}.tar.gz",
+        "llm-{version}-{platform}.tar.gz",
+        "mcp-{version}-{platform}.tar.gz",
+        "reqlog-{version}-{platform}.tar.gz",
+        "routing-{version}-{platform}.tar.gz",
+        "search-{version}-{platform}.tar.gz",
+        "tare-{version}-{platform}.tar.gz"
+      ],
+      "checksums": "checksums.txt",
+      "signature": {
+        "bundle": "{asset}.sigstore.json",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "identity": "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/{version}",
+        "trigger": "push"
+      }
     }
   }
 }
