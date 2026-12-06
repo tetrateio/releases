@@ -60,7 +60,7 @@ The tool downloads the release from the source repository and verifies every fil
 
 ### Promote Router
 
-Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to verify a release before promotion. Remove `-dry-run` only when ready to publish. The release includes the Router binaries, catalog, pins, program archives, checksums and their original signature bundles. The signer remains the Router release workflow. The current release supports darwin-arm64 and linux-amd64.
+Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to verify a release before promotion. Remove `-dry-run` only when ready to publish. The release includes the Router binaries, catalog, pins, program archives, checksums and their original signature bundles. The signer remains the Router release workflow. Router releases from v0.2.0-alpha.6 support darwin-arm64, linux-amd64 and linux-arm64. Earlier releases have the first two.
 
 After promotion, installers and clients can fetch a file at `https://github.com/tetrateio/releases/releases/download/router/<version>/<file>`. For example, the binary is `router-v0.2.0-alpha.4-linux-amd64` under `router/v0.2.0-alpha.4/`. Router's installer and tetrate must be updated separately to use these public URLs.
 

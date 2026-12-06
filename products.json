@@ -47,7 +47,8 @@
       "sourceTag": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$",
       "platforms": [
         "darwin-arm64",
-        "linux-amd64"
+        "linux-amd64",
+        "linux-arm64"
       ],
       "asset": "router-{version}-{platform}",
       "extraFiles": [

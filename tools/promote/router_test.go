@@ -28,7 +28,8 @@ func TestRouterPromotion(t *testing.T) {
 	for _, pl := range p.Platforms {
 		files = append(files, p.AssetName(tag, pl))
 	}
-	if len(files) != 22 {
+	// 2 shared files, 9 program archives per platform, 1 binary per platform.
+	if len(p.Platforms) != 3 || len(files) != 2+9*3+3 {
 		t.Fatalf("payloads: %d", len(files))
 	}
 	for _, tc := range []struct {
@@ -141,7 +142,7 @@ func TestRouterPrerelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !m.Prerelease || len(m.ExtraFiles) != 20 {
+	if !m.Prerelease || len(m.ExtraFiles) != 2+9*3 {
 		t.Fatalf("manifest: %+v", m)
 	}
 	idx := Index{}
