@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "product": "egd",
+  "version": "v1.10.0-tetrate.3.f8f7b8576738",
+  "prerelease": false,
+  "publishedAt": "2026-12-06T12:49:18.012387Z",
+  "source": {
+    "repo": "tetrateio/egd",
+    "tag": "v1.10.0-tetrate.3.f8f7b8576738",
+    "commit": "47a9fc74b0303e0ba0f31b3f53c588e18558fe70",
+    "publishedAt": "2026-12-06T12:44:51Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/egd/.github/workflows/release.yml@refs/tags/v1.10.0-tetrate.3.f8f7b8576738"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/egd/v1.10.0-tetrate.3.f8f7b8576738",
+  "assets": [
+    {
+      "name": "egd-darwin-arm64.tar.xz",
+      "platform": "darwin-arm64",
+      "sha256": "4a9f09daef839fbca5cfef7ccf32f039335247fa2096c2020568031b50dc27d5",
+      "size": 24013948,
+      "url": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-darwin-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-darwin-arm64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "egd-linux-amd64.tar.xz",
+      "platform": "linux-amd64",
+      "sha256": "3a2ef6dfc347f369c816f20fdf49f8996711e3a7431e964dfb808de24c403f33",
+      "size": 25608860,
+      "url": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-linux-amd64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-linux-amd64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "egd-linux-arm64.tar.xz",
+      "platform": "linux-arm64",
+      "sha256": "09e9a9be9f8db3ca119154758b957643d34026a8dc337ea660ddfd6714ad3fcb",
+      "size": 21999628,
+      "url": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-linux-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/egd-linux-arm64.tar.xz.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "url": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/egd/v1.10.0-tetrate.3.f8f7b8576738/LICENSE"
+  }
+}

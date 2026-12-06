@@ -2,10 +2,16 @@
   "schemaVersion": 1,
   "product": "egd",
   "latest": {
-    "stable": "v1.10.0-tetrate.2.4bd2df05494e",
+    "stable": "v1.10.0-tetrate.3.f8f7b8576738",
     "prerelease": null
   },
   "versions": [
+    {
+      "version": "v1.10.0-tetrate.3.f8f7b8576738",
+      "prerelease": false,
+      "publishedAt": "2026-12-06T12:49:18.012387Z",
+      "manifest": "v1.10.0-tetrate.3.f8f7b8576738.json"
+    },
     {
       "version": "v1.10.0-tetrate.2.4bd2df05494e",
       "prerelease": false,
