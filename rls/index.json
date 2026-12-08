@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "product": "rls",
+  "latest": {
+    "stable": "v1.4.1-tetrate.1.ca0c90f97aa2",
+    "prerelease": null
+  },
+  "versions": [
+    {
+      "version": "v1.4.1-tetrate.1.ca0c90f97aa2",
+      "prerelease": false,
+      "publishedAt": "2026-12-08T22:08:30.558227Z",
+      "manifest": "v1.4.1-tetrate.1.ca0c90f97aa2.json"
+    }
+  ]
+}
