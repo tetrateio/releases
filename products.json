@@ -63,6 +63,7 @@
         "reqlog-{version}-{platform}.tar.gz",
         "routing-{version}-{platform}.tar.gz",
         "search-{version}-{platform}.tar.gz",
+        "switchyard-{version}-{platform}.tar.gz",
         "tare-{version}-{platform}.tar.gz"
       ],
       "checksums": "checksums.txt",
