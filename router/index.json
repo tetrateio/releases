@@ -3,9 +3,15 @@
   "product": "router",
   "latest": {
     "stable": null,
-    "prerelease": "v0.2.0-alpha.8"
+    "prerelease": "v0.2.0-alpha.9"
   },
   "versions": [
+    {
+      "version": "v0.2.0-alpha.9",
+      "prerelease": true,
+      "publishedAt": "2026-12-10T07:58:33.553131Z",
+      "manifest": "v0.2.0-alpha.9.json"
+    },
     {
       "version": "v0.2.0-alpha.8",
       "prerelease": true,
