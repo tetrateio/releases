@@ -88,6 +88,21 @@
         "identity": "https://github.com/tetrateio/rls/.github/workflows/release.yml@refs/tags/{version}",
         "trigger": "push"
       }
+    },
+    "sr": {
+      "summary": "sr: the Tetrate build of the semantic router",
+      "source": "tetrateio/sr",
+      "tagPrefix": "sr/",
+      "sourceTag": "^v[0-9]+\\.[0-9]+\\.[0-9]+-tetrate\\.[0-9]+\\.[0-9a-f]+$",
+      "platforms": ["darwin-arm64", "linux-amd64", "linux-arm64"],
+      "asset": "sr-{platform}.tar.xz",
+      "checksums": "checksums.txt",
+      "signature": {
+        "bundle": "{asset}.sigstore.json",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "identity": "https://github.com/tetrateio/sr/.github/workflows/release.yml@refs/tags/{version}",
+        "trigger": "push"
+      }
     }
   }
 }

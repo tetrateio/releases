@@ -194,3 +194,47 @@ func TestReleaseBody(t *testing.T) {
 		}
 	}
 }
+
+func TestServiceArchives(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const tag = "v1.2.3-tetrate.1.abcdef012345"
+	for _, name := range []string{"rls", "sr"} {
+		t.Run(name, func(t *testing.T) {
+			p, ok := ps.Products[name]
+			if !ok {
+				t.Fatalf("products.json has no %s", name)
+			}
+			if err := p.CheckTag(tag); err != nil {
+				t.Fatal(err)
+			}
+			for _, bad := range []string{"v1.2.3", "v1.2.3-tetrate.1.zzz", name + "/" + tag} {
+				if p.CheckTag(bad) == nil {
+					t.Errorf("accepted source tag %q", bad)
+				}
+			}
+			source := "tetrateio/" + name
+			if p.Source != source || p.TagPrefix != name+"/" {
+				t.Errorf("source %q, tag prefix %q", p.Source, p.TagPrefix)
+			}
+			if p.Identity(tag) != "https://github.com/"+source+"/.github/workflows/release.yml@refs/tags/"+tag ||
+				p.Signature.Issuer != "https://token.actions.githubusercontent.com" || p.Signature.Trigger != "push" {
+				t.Errorf("unexpected signer %+v", p.Signature)
+			}
+			if strings.Join(p.Platforms, " ") != "darwin-arm64 linux-amd64 linux-arm64" {
+				t.Errorf("platforms %v", p.Platforms)
+			}
+			for _, platform := range p.Platforms {
+				want := name + "-" + platform + ".tar.xz"
+				if got := p.AssetName(tag, platform); got != want || p.BundleName(got) != want+".sigstore.json" {
+					t.Errorf("asset %q, bundle %q", got, p.BundleName(got))
+				}
+			}
+			if p.Checksums != "checksums.txt" || p.BundleName(p.Checksums) != "checksums.txt.sigstore.json" {
+				t.Errorf("checksums %q, bundle %q", p.Checksums, p.BundleName(p.Checksums))
+			}
+		})
+	}
+}
