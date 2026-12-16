@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "product": "sr",
+  "version": "v0.2.1-tetrate.1.83cc9dd12609",
+  "prerelease": false,
+  "publishedAt": "2026-12-16T04:18:50.543504Z",
+  "source": {
+    "repo": "tetrateio/sr",
+    "tag": "v0.2.1-tetrate.1.83cc9dd12609",
+    "commit": "bc051c5d70ec67eb5bf4af08dc777eeb585750e8",
+    "publishedAt": "2026-12-16T04:14:43Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/sr/.github/workflows/release.yml@refs/tags/v0.2.1-tetrate.1.83cc9dd12609"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/sr/v0.2.1-tetrate.1.83cc9dd12609",
+  "assets": [
+    {
+      "name": "sr-darwin-arm64.tar.xz",
+      "platform": "darwin-arm64",
+      "sha256": "72b11d7923461ada2e62af1823933f84e065539baaf40271b6075516b8aa8d40",
+      "size": 155146528,
+      "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-darwin-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-darwin-arm64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "sr-linux-amd64.tar.xz",
+      "platform": "linux-amd64",
+      "sha256": "53a8f210c3906f2a35b5ea39c8abe3ec9548c90940f5b1075ef2ff3b82180979",
+      "size": 157950692,
+      "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-linux-amd64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-linux-amd64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "sr-linux-arm64.tar.xz",
+      "platform": "linux-arm64",
+      "sha256": "0bc928e9498b242b40f680e9a5b15c89b9e1f7730db4ff0581647f820bcb7bb0",
+      "size": 153556584,
+      "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-linux-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/sr-linux-arm64.tar.xz.sigstore.json"
+    }
+  ],
+  "extraFiles": [
+    {
+      "name": "manifest.json",
+      "sha256": "df6eb84fa6d5d1506bdf0d8072c76c3049abaed8d78aa9c6a4da23d2e96998f7",
+      "size": 1219,
+      "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/manifest.json",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/manifest.json.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/sr/v0.2.1-tetrate.1.83cc9dd12609/LICENSE"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "product": "sr",
+  "latest": {
+    "stable": "v0.2.1-tetrate.1.83cc9dd12609",
+    "prerelease": null
+  },
+  "versions": [
+    {
+      "version": "v0.2.1-tetrate.1.83cc9dd12609",
+      "prerelease": false,
+      "publishedAt": "2026-12-16T04:18:50.543504Z",
+      "manifest": "v0.2.1-tetrate.1.83cc9dd12609.json"
+    }
+  ]
+}
