@@ -96,6 +96,7 @@
       "sourceTag": "^v[0-9]+\\.[0-9]+\\.[0-9]+-tetrate\\.[0-9]+\\.[0-9a-f]+$",
       "platforms": ["darwin-arm64", "linux-amd64", "linux-arm64"],
       "asset": "sr-{platform}.tar.xz",
+      "extraFiles": ["manifest.json"],
       "checksums": "checksums.txt",
       "signature": {
         "bundle": "{asset}.sigstore.json",

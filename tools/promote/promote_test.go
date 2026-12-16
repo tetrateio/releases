@@ -232,6 +232,9 @@ func TestServiceArchives(t *testing.T) {
 					t.Errorf("asset %q, bundle %q", got, p.BundleName(got))
 				}
 			}
+			if name == "sr" && strings.Join(p.ExtraFileNames(tag), " ") != "manifest.json" {
+				t.Error("sr needs the signed manifest for the extracted executable hashes")
+			}
 			if p.Checksums != "checksums.txt" || p.BundleName(p.Checksums) != "checksums.txt.sigstore.json" {
 				t.Errorf("checksums %q, bundle %q", p.Checksums, p.BundleName(p.Checksums))
 			}
