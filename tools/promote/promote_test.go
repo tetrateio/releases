@@ -72,7 +72,7 @@ func TestIndexAdd(t *testing.T) {
 	idx := Index{SchemaVersion: 1, Product: "tetrate"}
 	add := func(v string, pre bool) {
 		t.Helper()
-		if err := idx.Add(IndexVersion{Version: v, Prerelease: pre, PublishedAt: at, Manifest: v + ".json"}); err != nil {
+		if err := idx.Add(IndexVersion{Version: v, Prerelease: pre, PublishedAt: at, Manifest: v + ".json"}, ""); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -98,7 +98,7 @@ func TestIndexAdd(t *testing.T) {
 	if len(idx.Versions) != 4 {
 		t.Errorf("%d versions after a repeated add", len(idx.Versions))
 	}
-	if err := idx.Add(IndexVersion{Version: "v0.1.0", Prerelease: true, Manifest: "v0.1.0.json"}); err == nil {
+	if err := idx.Add(IndexVersion{Version: "v0.1.0", Prerelease: true, Manifest: "v0.1.0.json"}, ""); err == nil {
 		t.Error("changed entry accepted")
 	}
 }
