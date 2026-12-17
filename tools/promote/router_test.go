@@ -146,7 +146,7 @@ func TestRouterPrerelease(t *testing.T) {
 		t.Fatalf("manifest: %+v", m)
 	}
 	idx := Index{}
-	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease}); err != nil {
+	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease}, p.Order); err != nil {
 		t.Fatal(err)
 	}
 	if idx.Latest.Stable != nil || idx.Latest.Prerelease == nil {

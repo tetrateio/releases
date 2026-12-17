@@ -64,6 +64,14 @@ Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to ver
 
 After promotion, installers and clients can fetch a file at `https://github.com/tetrateio/releases/releases/download/router/<version>/<file>`. For example, the binary is `router-v0.2.0-alpha.4-linux-amd64` under `router/v0.2.0-alpha.4/`. Router's installer and tetrate must be updated separately to use these public URLs.
 
+### Promote Agent Router
+
+`agentrouter` is the `tetrate-agentrouter` extension, built in `tetrateio/fraser`. Its candidates are tagged like `v0.17.0-pre6e631b8` and its releases like `v0.17.0`. Promote either with `go run ./tools/promote -product agentrouter -tag <tag>`, with `-dry-run` first.
+
+Fraser signs from its `main` branch, not from the tag: the signer is `https://github.com/tetrateio/fraser/.github/workflows/release-cli-extension.yaml@refs/heads/main`, run by `workflow_dispatch`. `signature.ref` in `products.json` names that ref, and verification passes `--certificate-github-workflow-ref refs/heads/main`. A product without `signature.ref` is verified against `refs/tags/<version>`.
+
+The hex in a candidate tag does not sort by age, so the index of `agentrouter` uses `"order": "published"`. Versions are still ordered by semantic version, and a release is newer than any candidate of the same version. Only two candidates of the same version, such as `v0.17.0-pre9af73df` and `v0.17.0-pre6e631b8`, are ordered by the time they were promoted here, newest first. Promote the candidates of a version in the order they were built. The other products keep the plain semantic version order.
+
 ## Update the Homebrew formula
 
 After a promotion, write the formula of the newest release into a checkout of `tetrateio/homebrew-tap` and push it with a signed commit:

@@ -104,6 +104,24 @@
         "identity": "https://github.com/tetrateio/sr/.github/workflows/release.yml@refs/tags/{version}",
         "trigger": "push"
       }
+    },
+    "agentrouter": {
+      "summary": "tetrate-agentrouter: the Tetrate Agent Router extension of the tetrate command",
+      "source": "tetrateio/fraser",
+      "tagPrefix": "agentrouter/",
+      "sourceTag": "^v[0-9]+\\.[0-9]+\\.[0-9]+(-pre[0-9a-f]{7})?$",
+      "platforms": ["darwin-arm64", "linux-amd64", "linux-arm64"],
+      "strictPlatforms": true,
+      "order": "published",
+      "asset": "tetrate-agentrouter-{version}-{platform}",
+      "checksums": "checksums.txt",
+      "signature": {
+        "bundle": "{asset}.sigstore.json",
+        "issuer": "https://token.actions.githubusercontent.com",
+        "identity": "https://github.com/tetrateio/fraser/.github/workflows/release-cli-extension.yaml@refs/heads/main",
+        "trigger": "workflow_dispatch",
+        "ref": "refs/heads/main"
+      }
     }
   }
 }

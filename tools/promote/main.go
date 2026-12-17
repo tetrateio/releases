@@ -181,7 +181,7 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	if err != nil {
 		return err
 	}
-	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease, PublishedAt: m.PublishedAt, Manifest: tag + ".json"}); err != nil {
+	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease, PublishedAt: m.PublishedAt, Manifest: tag + ".json"}, p.Order); err != nil {
 		return err
 	}
 	if dryRun {
@@ -371,7 +371,7 @@ func cosignVerify(ctx context.Context, p Product, work, file, identity, tag stri
 		"--certificate-identity", identity,
 		"--certificate-oidc-issuer", p.Signature.Issuer,
 		"--certificate-github-workflow-repository", p.Source,
-		"--certificate-github-workflow-ref", "refs/tags/"+tag,
+		"--certificate-github-workflow-ref", p.WorkflowRef(tag),
 		"--certificate-github-workflow-trigger", p.Signature.Trigger,
 		filepath.Join(work, file))
 	var stderr bytes.Buffer
