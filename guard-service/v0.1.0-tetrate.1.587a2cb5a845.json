@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "product": "guard-service",
+  "version": "v0.1.0-tetrate.1.587a2cb5a845",
+  "prerelease": true,
+  "publishedAt": "2026-12-21T08:10:09.123162Z",
+  "source": {
+    "repo": "tetrateio/fraser",
+    "tag": "v0.1.0-tetrate.1.587a2cb5a845",
+    "commit": "587a2cb5a845a362e3bbbcdb337267979cccc405",
+    "publishedAt": "2026-12-21T08:09:21Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/fraser/.github/workflows/guard-service-release.yaml@refs/tags/v0.1.0-tetrate.1.587a2cb5a845"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/guard-service/v0.1.0-tetrate.1.587a2cb5a845",
+  "assets": [
+    {
+      "name": "guard-service-darwin-arm64.tar.xz",
+      "platform": "darwin-arm64",
+      "sha256": "8ceb5b3e9c1eed887e2db9cf524725a920bea61ecb2b4aa9b6e71c447487a5cb",
+      "size": 4802104,
+      "url": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-darwin-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-darwin-arm64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "guard-service-linux-amd64.tar.xz",
+      "platform": "linux-amd64",
+      "sha256": "a72aa2f37c157865e72e6cdd44b94ad3bfedf0f2def744594b07c9e98ff21f0a",
+      "size": 5279036,
+      "url": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-linux-amd64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-linux-amd64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "guard-service-linux-arm64.tar.xz",
+      "platform": "linux-arm64",
+      "sha256": "68c87421dba31a0e0e10e5f0fdc2a3752bc91d1a8f31674d5be42d3bd4ef8340",
+      "size": 4478520,
+      "url": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-linux-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/guard-service-linux-arm64.tar.xz.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "url": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/guard-service/v0.1.0-tetrate.1.587a2cb5a845/LICENSE"
+  }
+}
