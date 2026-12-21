@@ -3,9 +3,15 @@
   "product": "guard-service",
   "latest": {
     "stable": null,
-    "prerelease": "v0.1.0-tetrate.1.587a2cb5a845"
+    "prerelease": "v0.1.0-tetrate.2.d31268642120"
   },
   "versions": [
+    {
+      "version": "v0.1.0-tetrate.2.d31268642120",
+      "prerelease": true,
+      "publishedAt": "2026-12-21T09:44:02.21571Z",
+      "manifest": "v0.1.0-tetrate.2.d31268642120.json"
+    },
     {
       "version": "v0.1.0-tetrate.1.587a2cb5a845",
       "prerelease": true,
