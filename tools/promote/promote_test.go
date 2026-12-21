@@ -241,3 +241,45 @@ func TestServiceArchives(t *testing.T) {
 		})
 	}
 }
+
+// The guard service is built in tetrateio/fraser by its own workflow, not by
+// a release.yml of its own repository.
+func TestGuardService(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, ok := ps.Products["guard-service"]
+	if !ok {
+		t.Fatal("products.json has no guard-service")
+	}
+	const tag = "v0.1.0-tetrate.1.1fd28a3421a8"
+	if err := p.CheckTag(tag); err != nil {
+		t.Fatal(err)
+	}
+	// fraser's own release tags must never pass as guard-service releases.
+	for _, bad := range []string{"v0.17.3", "v0.18.0-pre1fd28a3421a8", "guard-service/" + tag} {
+		if p.CheckTag(bad) == nil {
+			t.Errorf("accepted source tag %q", bad)
+		}
+	}
+	if p.Source != "tetrateio/fraser" || p.TagPrefix != "guard-service/" {
+		t.Errorf("source %q, tag prefix %q", p.Source, p.TagPrefix)
+	}
+	if p.Identity(tag) != "https://github.com/tetrateio/fraser/.github/workflows/guard-service-release.yaml@refs/tags/"+tag ||
+		p.Signature.Issuer != "https://token.actions.githubusercontent.com" || p.Signature.Trigger != "push" {
+		t.Errorf("unexpected signer %+v", p.Signature)
+	}
+	if strings.Join(p.Platforms, " ") != "darwin-arm64 linux-amd64 linux-arm64" {
+		t.Errorf("platforms %v", p.Platforms)
+	}
+	for _, platform := range p.Platforms {
+		want := "guard-service-" + platform + ".tar.xz"
+		if got := p.AssetName(tag, platform); got != want || p.BundleName(got) != want+".sigstore.json" {
+			t.Errorf("asset %q, bundle %q", got, p.BundleName(got))
+		}
+	}
+	if len(p.ExtraFileNames(tag)) != 0 || p.Checksums != "checksums.txt" {
+		t.Errorf("extra files %v, checksums %q", p.ExtraFileNames(tag), p.Checksums)
+	}
+}
