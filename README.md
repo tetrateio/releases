@@ -64,6 +64,28 @@ Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to ver
 
 After promotion, installers and clients can fetch a file at `https://github.com/tetrateio/releases/releases/download/router/<version>/<file>`. For example, the binary is `router-v0.2.0-alpha.4-linux-amd64` under `router/v0.2.0-alpha.4/`. Router's installer and tetrate must be updated separately to use these public URLs.
 
+### Verify a Router BoE release
+
+Use this read-only check with access to the source repository and cosign on your path.
+
+```sh
+go run ./tools/promote -product router-boe -tag envoy-1.40.2-boe.2 -dry-run
+```
+
+Before publication, expect seven `Verified` lines, a proposed manifest and index, then `Dry run: nothing changed.` IP restriction and Switchyard are native extensions for darwin-arm64 and linux-amd64. The Composer archive supplies Coraza WAF on darwin-arm64 only. The check refuses an existing destination tag, release or manifest.
+
+The distributor signs each archive, the catalog and the checksums. Promotion verifies the annotated source tag, commit, repository ID, workflow identity, exact asset set and archive inventories. It preserves the original bundles. Each archive carries its own license. The public release adds this repository's unsigned `LICENSE`.
+
+#### Find an extension
+
+Read `router-boe/index.json` from the public index location above. Each `versions[].extensions[]` entry names an extension, version, platform, exact Envoy version and commit, archive and SHA-256. The newest matching distribution comes first. An exact request such as `ip-restriction@0.2.0-g3a394651506a-p2` uses the extension version. A Composer child uses its host version. Promotion rejects different bytes for the same name, version, platform and Envoy build.
+
+Treat the index as a discovery aid. Read the entry's version manifest and verify the producer signatures and checksums before using the signed `extensions.json` catalog. The manifest stores IP restriction under `assets` and the catalog and remaining archives under `extraFiles`. A release tag such as `envoy-1.40.2-boe.1` identifies the whole distribution.
+
+#### Review a new package set
+
+Match the exact archive names and platforms in `products.json` to the reviewed producer release. Native catalogs use format 2. A combined format 3 catalog retains the native entries and adds released Composer host records. The first supported host layout pairs `coraza-waf` with `coraza-waf.deferred`. A platform-specific archive must be listed explicitly when the host ships on a subset of platforms. Run `go test ./tools/promote -run BOE` and repeat the dry run for the new signed source tag. A successful promotion check verifies packaging. Qualify the extension's runtime behavior separately before advertising support.
+
 ## Update the Homebrew formula
 
 After a promotion, write the formula of the newest release into a checkout of `tetrateio/homebrew-tap` and push it with a signed commit:

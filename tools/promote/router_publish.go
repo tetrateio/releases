@@ -9,9 +9,7 @@ import (
 	"path/filepath"
 )
 
-// promoteRouter publishes before pushing the index so a private draft is never indexed.
-func promoteRouter(ctx context.Context, gh *GitHub, dir, repo, name, tag, sourceCommit string, src Release, p Product, work string, want []string, mPath string, m Manifest, idx Index) error {
-	release := p.TagPrefix + tag
+func (gh *GitHub) checkDestination(ctx context.Context, repo, release string) error {
 	old, err := gh.releaseByTagAny(ctx, repo, release, true)
 	if err != nil {
 		return fmt.Errorf("find destination release: %w", err)
@@ -19,13 +17,23 @@ func promoteRouter(ctx context.Context, gh *GitHub, dir, repo, name, tag, source
 	if old != nil {
 		return fmt.Errorf("destination release %s already exists", release)
 	}
-	_, err = gh.CommitOfTag(ctx, repo, release)
+	// Even an incomplete or malformed destination tag occupies this name.
+	err = gh.do(ctx, http.MethodGet, gh.API+"/repos/"+repo+"/git/ref/tags/"+url.PathEscape(release), "application/vnd.github+json", nil, "", nil)
 	if err == nil {
 		return fmt.Errorf("destination tag %s already exists", release)
 	}
 	var status *StatusError
 	if !errors.As(err, &status) || status.Code != http.StatusNotFound {
 		return fmt.Errorf("check destination tag: %w", err)
+	}
+	return nil
+}
+
+// promoteRouter publishes before pushing the index so a private draft is never indexed.
+func promoteRouter(ctx context.Context, gh *GitHub, dir, repo, name, tag, sourceCommit string, src Release, p Product, work string, want []string, mPath string, m Manifest, idx Index) error {
+	release := p.TagPrefix + tag
+	if err := gh.checkDestination(ctx, repo, release); err != nil {
+		return err
 	}
 	body := releaseBody(name, tag, p.Source, sourceCommit, "")
 	draft, err := gh.CreateDraft(ctx, repo, release, name+" "+tag, body, m.Prerelease)

@@ -3,7 +3,7 @@
 // It downloads the release from the product's private source repository,
 // verifies every file against the checksums and the exact sigstore signer
 // in products.json, creates the release here as a draft with the same
-// files and commits the manifest and index. Router publishes the release
+// files and commits the manifest and index. Router and BoE publish the release
 // before pushing the index. Run it in a clean checkout of main:
 //
 //	go run ./tools/promote -product tetrate -tag v0.1.0-alpha.3
@@ -43,7 +43,7 @@ func main() {
 	dryRun := flag.Bool("dry-run", false, "download and verify, print the manifest and the index, change nothing")
 	flag.Parse()
 	if *product == "" || *tag == "" || flag.NArg() != 0 {
-		fmt.Fprintln(os.Stderr, "usage: promote -product <name> -tag <vX.Y.Z[-pre]> [-dry-run]")
+		fmt.Fprintln(os.Stderr, "usage: promote -product <name> -tag <source-tag> [-dry-run]")
 		os.Exit(2)
 	}
 	ctx := context.Background()
@@ -67,6 +67,11 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	if err := p.CheckTag(tag); err != nil {
 		return err
 	}
+	if name == boeProduct {
+		if err := checkBOEProduct(repo, p); err != nil {
+			return err
+		}
+	}
 	if _, err := exec.LookPath("cosign"); err != nil {
 		return errors.New("cosign is required on PATH to verify the signatures")
 	}
@@ -76,8 +81,10 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		}
 	}
 	mPath := manifestPath(dir, name, tag)
-	if _, err := os.Stat(mPath); err == nil {
+	if _, err := os.Lstat(mPath); err == nil {
 		return fmt.Errorf("%s exists: %s %s is already promoted. A manifest is never rewritten", mPath, name, tag)
+	} else if !os.IsNotExist(err) {
+		return err
 	}
 
 	gh, err := githubClient()
@@ -94,7 +101,12 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	if src.Draft {
 		return fmt.Errorf("release %s of %s is a draft", tag, p.Source)
 	}
-	commit, err := gh.CommitOfTag(ctx, p.Source, tag)
+	var commit string
+	if name == boeProduct {
+		commit, err = gh.boeSourceCommit(ctx, p, tag)
+	} else {
+		commit, err = gh.CommitOfTag(ctx, p.Source, tag)
+	}
 	if err != nil {
 		return fmt.Errorf("resolve tag %s: %w", tag, err)
 	}
@@ -134,21 +146,39 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	if err := p.UnlistedPlatformAsset(tag, srcNames); err != nil {
 		return fmt.Errorf("release %s of %s (products.json, products.%s.platforms): %w", tag, p.Source, name, err)
 	}
+	if name == boeProduct {
+		if err := checkBOEAssets(want, src); err != nil {
+			return err
+		}
+	}
 	for _, f := range want {
 		a, ok := byName[f]
 		if !ok {
 			return fmt.Errorf("release %s of %s has no %s", tag, p.Source, f)
 		}
 		fmt.Printf("Downloading %s\n", f)
+		if name == boeProduct {
+			if err := gh.downloadBOE(ctx, p.Source, a, filepath.Join(work, f)); err != nil {
+				return fmt.Errorf("download %s: %w", f, err)
+			}
+			continue
+		}
 		if err := gh.Download(ctx, a, filepath.Join(work, f)); err != nil {
 			return fmt.Errorf("download %s: %w", f, err)
 		}
 	}
 
 	// Checksums, then the signer of every file.
-	sums, err := readChecksums(filepath.Join(work, p.Checksums))
+	parseChecksums := readChecksums
+	if name == boeProduct {
+		parseChecksums = readBOEChecksums
+	}
+	sums, err := parseChecksums(filepath.Join(work, p.Checksums))
 	if err != nil {
 		return err
+	}
+	if name == boeProduct && len(sums) != len(files)-1 {
+		return errors.New("checksums.txt must list exactly the BoE payloads")
 	}
 	identity := p.Identity(tag)
 	for _, f := range files {
@@ -164,8 +194,13 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 				return fmt.Errorf("%s does not match %s: got %s, want %s", f, p.Checksums, got, sums[f])
 			}
 		}
-		if err := cosignVerify(ctx, p, work, f, identity, tag); err != nil {
+		if err := cosignVerify(ctx, p, work, f, identity, tag, commit); err != nil {
 			return err
+		}
+		if name == boeProduct {
+			if err := checkBOERepositoryID(filepath.Join(work, p.BundleName(f)), p.RepositoryID); err != nil {
+				return fmt.Errorf("%s: %w", f, err)
+			}
 		}
 		fmt.Printf("Verified %s: signed by %s\n", f, identity)
 	}
@@ -181,17 +216,44 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 	if err != nil {
 		return err
 	}
-	if err := idx.Add(IndexVersion{Version: tag, Prerelease: m.Prerelease, PublishedAt: m.PublishedAt, Manifest: tag + ".json"}); err != nil {
+	entry := IndexVersion{Version: tag, Prerelease: m.Prerelease, PublishedAt: m.PublishedAt, Manifest: tag + ".json"}
+	if name == boeProduct {
+		entry.Extensions, err = boeTargets(work, m)
+		if err != nil {
+			return err
+		}
+		for _, v := range idx.Versions {
+			if v.Version == tag {
+				return fmt.Errorf("index already lists %s without a local manifest", tag)
+			}
+		}
+		// The BoE producer includes licenses inside its archives. The public
+		// release also carries this repository's unsigned LICENSE.
+		license, err := os.ReadFile(filepath.Join(dir, "LICENSE"))
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(work, "LICENSE"), license, 0600); err != nil {
+			return err
+		}
+		want = append(want, "LICENSE")
+	}
+	if err := idx.Add(entry); err != nil {
 		return err
 	}
 	if dryRun {
+		if name == boeProduct {
+			if err := gh.checkDestination(ctx, repo, p.TagPrefix+tag); err != nil {
+				return err
+			}
+		}
 		out, _ := json.MarshalIndent(map[string]any{"manifest": m, "index": idx}, "", "  ")
 		fmt.Println(string(out))
 		fmt.Println("Dry run: nothing changed.")
 		return nil
 	}
 
-	if name == "router" {
+	if name == "router" || name == boeProduct {
 		return promoteRouter(ctx, gh, dir, repo, name, tag, commit, src, p, work, want, mPath, m, idx)
 	}
 
@@ -270,7 +332,7 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 func releaseBody(name, tag, source, commit, notes string) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "%s %s, promoted from release %s of %s (commit %s).\n\n", name, tag, tag, source, commit)
-	fmt.Fprintf(&b, "Every file is signed by the release workflow of %s. The manifest is [%s/%s.json](https://github.com/tetrateio/releases/blob/main/%s/%s.json).\n\n", source, name, tag, name, tag)
+	fmt.Fprintf(&b, "The release workflow of %s signs each source file. The manifest is [%s/%s.json](https://github.com/tetrateio/releases/blob/main/%s/%s.json).\n\n", source, name, tag, name, tag)
 	if notes = strings.TrimSpace(notes); notes != "" {
 		b.WriteString("---\n\n")
 		b.WriteString(notes)
@@ -287,7 +349,7 @@ func buildManifest(p Product, name, repo, tag string, src Release, commit, work 
 		Version:       tag,
 		Prerelease:    src.Prerelease || (name == "router" && semver.Prerelease(tag) != ""),
 		PublishedAt:   now,
-		Source:        Source{Repo: p.Source, Tag: tag, Commit: commit, PublishedAt: src.PublishedAt.UTC()},
+		Source:        Source{Repo: p.Source, RepositoryID: p.RepositoryID, Tag: tag, Commit: commit, PublishedAt: src.PublishedAt.UTC()},
 		Signer:        Signer{Issuer: p.Signature.Issuer, Identity: p.Identity(tag)},
 		Release:       fmt.Sprintf("https://github.com/%s/releases/tag/%s%s", repo, p.TagPrefix, tag),
 		Checksums:     FileRef{Name: p.Checksums, URL: base + p.Checksums, Bundle: base + p.BundleName(p.Checksums)},
@@ -295,6 +357,18 @@ func buildManifest(p Product, name, repo, tag string, src Release, commit, work 
 	}
 	if name == "router" {
 		m.License.Bundle = base + p.BundleName("LICENSE")
+	}
+	if name == boeProduct {
+		path := filepath.Join(work, p.Checksums)
+		sum, err := fileSHA256(path)
+		if err != nil {
+			return m, err
+		}
+		fi, err := os.Stat(path)
+		if err != nil {
+			return m, err
+		}
+		m.Checksums.SHA256, m.Checksums.Size = sum, fi.Size()
 	}
 	for _, pl := range p.Platforms {
 		f := p.AssetName(tag, pl)
@@ -347,7 +421,11 @@ func readChecksums(path string) (map[string]string, error) {
 		if len(f) != 2 {
 			return nil, fmt.Errorf("%s: malformed line %q", filepath.Base(path), line)
 		}
-		sums[strings.TrimPrefix(f[1], "*")] = f[0]
+		name := strings.TrimPrefix(f[1], "*")
+		if _, exists := sums[name]; exists {
+			return nil, fmt.Errorf("%s: duplicate checksum for %s", filepath.Base(path), name)
+		}
+		sums[name] = f[0]
 	}
 	return sums, nil
 }
@@ -365,15 +443,18 @@ func fileSHA256(path string) (string, error) {
 	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
-func cosignVerify(ctx context.Context, p Product, work, file, identity, tag string) error {
-	cmd := exec.CommandContext(ctx, "cosign", "verify-blob",
+func cosignVerify(ctx context.Context, p Product, work, file, identity, tag, commit string) error {
+	args := []string{"verify-blob",
 		"--bundle", filepath.Join(work, p.BundleName(file)),
 		"--certificate-identity", identity,
 		"--certificate-oidc-issuer", p.Signature.Issuer,
 		"--certificate-github-workflow-repository", p.Source,
-		"--certificate-github-workflow-ref", "refs/tags/"+tag,
-		"--certificate-github-workflow-trigger", p.Signature.Trigger,
-		filepath.Join(work, file))
+		"--certificate-github-workflow-ref", "refs/tags/" + tag,
+		"--certificate-github-workflow-trigger", p.Signature.Trigger}
+	if p.Source == boeSource {
+		args = append(args, "--certificate-github-workflow-sha", commit)
+	}
+	cmd := exec.CommandContext(ctx, "cosign", append(args, filepath.Join(work, file))...)
 	var stderr bytes.Buffer
 	cmd.Stderr = &stderr
 	if err := cmd.Run(); err != nil {

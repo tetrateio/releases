@@ -2,10 +2,12 @@ package main
 
 import (
 	"encoding/json"
+	jsonv2 "encoding/json/v2"
 	"fmt"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -30,11 +32,12 @@ type PackageRepository struct {
 // Product describes one product: where its releases are built and who signs
 // them.
 type Product struct {
-	Summary   string   `json:"summary"`
-	Source    string   `json:"source"`
-	TagPrefix string   `json:"tagPrefix"`
-	SourceTag string   `json:"sourceTag"`
-	Platforms []string `json:"platforms"`
+	Summary      string   `json:"summary"`
+	Source       string   `json:"source"`
+	RepositoryID string   `json:"repositoryID,omitempty"`
+	TagPrefix    string   `json:"tagPrefix"`
+	SourceTag    string   `json:"sourceTag"`
+	Platforms    []string `json:"platforms"`
 	// StrictPlatforms makes promotion refuse a source release that has a
 	// binary or per-platform file for a platform not in Platforms.
 	StrictPlatforms bool      `json:"strictPlatforms,omitempty"`
@@ -159,13 +162,26 @@ func (p Product) Identity(version string) string {
 	return strings.ReplaceAll(p.Signature.Identity, "{version}", version)
 }
 
+// versionKey preserves the original tag for downloads and signature checks.
+// BoE uses the Envoy version and a numeric prerelease counter.
+func versionKey(tag string) string {
+	if v, ok := strings.CutPrefix(tag, "envoy-"); ok {
+		return "v" + v
+	}
+	return tag
+}
+
 // CheckTag refuses a tag that the product does not release.
 func (p Product) CheckTag(tag string) error {
 	re, err := regexp.Compile(p.SourceTag)
 	if err != nil {
 		return fmt.Errorf("sourceTag: %w", err)
 	}
-	if !re.MatchString(tag) || !semver.IsValid(tag) {
+	key := tag
+	if p.Source == boeSource {
+		key = versionKey(tag)
+	}
+	if !re.MatchString(tag) || !semver.IsValid(key) {
 		return fmt.Errorf("tag %q is not a release tag of %s", tag, p.Source)
 	}
 	return nil
@@ -190,10 +206,11 @@ type Manifest struct {
 
 // Source is where the release was built.
 type Source struct {
-	Repo        string    `json:"repo"`
-	Tag         string    `json:"tag"`
-	Commit      string    `json:"commit"`
-	PublishedAt time.Time `json:"publishedAt"`
+	Repo         string    `json:"repo"`
+	RepositoryID string    `json:"repositoryID,omitempty"`
+	Tag          string    `json:"tag"`
+	Commit       string    `json:"commit"`
+	PublishedAt  time.Time `json:"publishedAt"`
 }
 
 // Signer is the exact identity that signed every file.
@@ -235,6 +252,8 @@ type Package struct {
 // FileRef is a file of the release and its bundle, when it has one.
 type FileRef struct {
 	Name   string `json:"name"`
+	SHA256 string `json:"sha256,omitempty"`
+	Size   int64  `json:"size,omitempty"`
 	URL    string `json:"url"`
 	Bundle string `json:"bundle,omitempty"`
 }
@@ -255,10 +274,11 @@ type Latest struct {
 
 // IndexVersion is one entry of the index.
 type IndexVersion struct {
-	Version     string    `json:"version"`
-	Prerelease  bool      `json:"prerelease"`
-	PublishedAt time.Time `json:"publishedAt"`
-	Manifest    string    `json:"manifest"`
+	Version     string            `json:"version"`
+	Prerelease  bool              `json:"prerelease"`
+	PublishedAt time.Time         `json:"publishedAt"`
+	Manifest    string            `json:"manifest"`
+	Extensions  []ExtensionTarget `json:"extensions,omitempty"`
 }
 
 func manifestPath(dir, product, version string) string {
@@ -278,6 +298,24 @@ func loadIndex(path, product string) (Index, error) {
 	if err != nil {
 		return idx, err
 	}
+	if product == boeProduct {
+		var prior Index
+		if err := jsonv2.Unmarshal(b, &prior, jsonv2.RejectUnknownMembers(true)); err != nil {
+			return idx, fmt.Errorf("%s: %w", path, err)
+		}
+		if prior.SchemaVersion != 1 || prior.Product != product {
+			return idx, fmt.Errorf("%s: unexpected BoE index schema or product", path)
+		}
+		seen := map[string]bool{}
+		for _, e := range prior.Versions {
+			if !strings.HasPrefix(e.Version, "envoy-") || !semver.IsValid(versionKey(e.Version)) || !e.Prerelease ||
+				e.Manifest != e.Version+".json" || len(e.Extensions) == 0 || seen[e.Version] {
+				return idx, fmt.Errorf("%s: invalid or duplicate release %s", path, e.Version)
+			}
+			seen[e.Version] = true
+		}
+		return prior, nil
+	}
 	if err := json.Unmarshal(b, &idx); err != nil {
 		return idx, fmt.Errorf("%s: %w", path, err)
 	}
@@ -291,9 +329,14 @@ func loadIndex(path, product string) (Index, error) {
 // semantic version and recomputes the latest stable and prerelease. Adding
 // a version that is already there with the same manifest is a no-op.
 func (idx *Index) Add(v IndexVersion) error {
+	if idx.Product == boeProduct {
+		if err := checkBOETargets(idx.Versions, v); err != nil {
+			return err
+		}
+	}
 	for _, e := range idx.Versions {
 		if e.Version == v.Version {
-			if e.Manifest != v.Manifest || e.Prerelease != v.Prerelease {
+			if e.Manifest != v.Manifest || e.Prerelease != v.Prerelease || !slices.Equal(e.Extensions, v.Extensions) {
 				return fmt.Errorf("index already has %s with other content", v.Version)
 			}
 			return nil
@@ -301,7 +344,7 @@ func (idx *Index) Add(v IndexVersion) error {
 	}
 	idx.Versions = append(idx.Versions, v)
 	sort.SliceStable(idx.Versions, func(i, j int) bool {
-		return semver.Compare(idx.Versions[i].Version, idx.Versions[j].Version) > 0
+		return semver.Compare(versionKey(idx.Versions[i].Version), versionKey(idx.Versions[j].Version)) > 0
 	})
 	idx.Latest = Latest{}
 	for _, e := range idx.Versions {

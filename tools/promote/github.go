@@ -39,10 +39,11 @@ type Release struct {
 
 // ReleaseAsset is one file of a release.
 type ReleaseAsset struct {
-	ID   int64  `json:"id"`
-	Name string `json:"name"`
-	Size int64  `json:"size"`
-	URL  string `json:"url"`
+	ID     int64  `json:"id"`
+	Name   string `json:"name"`
+	Size   int64  `json:"size"`
+	URL    string `json:"url"`
+	Digest string `json:"digest"`
 }
 
 func newGitHub() (*GitHub, error) {
