@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "product": "router-boe",
+  "version": "envoy-1.40.2-boe.3",
+  "prerelease": true,
+  "publishedAt": "2026-12-25T11:46:45.827103Z",
+  "source": {
+    "repo": "tetrateio/router-boe",
+    "repositoryID": "1463959214",
+    "tag": "envoy-1.40.2-boe.3",
+    "commit": "21e131fde3076207cd6570e3fa747c399d2823c1",
+    "publishedAt": "2026-12-25T11:42:46Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/router-boe/.github/workflows/release.yml@refs/tags/envoy-1.40.2-boe.3"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/router-boe/envoy-1.40.2-boe.3",
+  "assets": [
+    {
+      "name": "ip-restriction-0.2.0-g3a394651506a-p2-darwin-arm64.tar.xz",
+      "platform": "darwin-arm64",
+      "sha256": "da30b7f268ead78bf68058201b3d3408f12a61a91023c204e50c8792122c3bef",
+      "size": 264056,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/ip-restriction-0.2.0-g3a394651506a-p2-darwin-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/ip-restriction-0.2.0-g3a394651506a-p2-darwin-arm64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "ip-restriction-0.2.0-g3a394651506a-p2-linux-amd64.tar.xz",
+      "platform": "linux-amd64",
+      "sha256": "ef7071b0ceb77e8b6f4912271df66deec43dd2baf7eb37196bf99cc0400dab40",
+      "size": 314592,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/ip-restriction-0.2.0-g3a394651506a-p2-linux-amd64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/ip-restriction-0.2.0-g3a394651506a-p2-linux-amd64.tar.xz.sigstore.json"
+    }
+  ],
+  "extraFiles": [
+    {
+      "name": "extensions.json",
+      "sha256": "c84ea1f519063020012c8fa03bea9176e6154a1fd8cac35e9e261c997c8bb896",
+      "size": 10188,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/extensions.json",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/extensions.json.sigstore.json"
+    },
+    {
+      "name": "switchyard-0.1.1-g63b011399afc-p2-darwin-arm64.tar.xz",
+      "sha256": "bd09071eeb4874184d6048860b8d4dada818c46b5f0930dc8596a23be2b66408",
+      "size": 3106344,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/switchyard-0.1.1-g63b011399afc-p2-darwin-arm64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/switchyard-0.1.1-g63b011399afc-p2-darwin-arm64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "switchyard-0.1.1-g63b011399afc-p2-linux-amd64.tar.xz",
+      "sha256": "3ae160785002c7239504852ed8d63321b2f3747ea8e7bb62e1366496bcdca095",
+      "size": 3360740,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/switchyard-0.1.1-g63b011399afc-p2-linux-amd64.tar.xz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/switchyard-0.1.1-g63b011399afc-p2-linux-amd64.tar.xz.sigstore.json"
+    },
+    {
+      "name": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+      "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36",
+      "size": 114306065,
+      "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "sha256": "94aa9bc843806e9d13f28d7490a3ea1e906697edae5efd078eac7de5d80b47d8",
+    "size": 692,
+    "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/router-boe/envoy-1.40.2-boe.3/LICENSE"
+  }
+}

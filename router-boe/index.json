@@ -3,9 +3,188 @@
   "product": "router-boe",
   "latest": {
     "stable": null,
-    "prerelease": "envoy-1.40.2-boe.2"
+    "prerelease": "envoy-1.40.2-boe.3"
   },
   "versions": [
+    {
+      "version": "envoy-1.40.2-boe.3",
+      "prerelease": true,
+      "publishedAt": "2026-12-25T11:46:45.827103Z",
+      "manifest": "envoy-1.40.2-boe.3.json",
+      "extensions": [
+        {
+          "name": "ip-restriction",
+          "version": "0.2.0-g3a394651506a-p2",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "ip-restriction-0.2.0-g3a394651506a-p2-darwin-arm64.tar.xz",
+          "sha256": "da30b7f268ead78bf68058201b3d3408f12a61a91023c204e50c8792122c3bef"
+        },
+        {
+          "name": "ip-restriction",
+          "version": "0.2.0-g3a394651506a-p2",
+          "platform": "linux-amd64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "ip-restriction-0.2.0-g3a394651506a-p2-linux-amd64.tar.xz",
+          "sha256": "ef7071b0ceb77e8b6f4912271df66deec43dd2baf7eb37196bf99cc0400dab40"
+        },
+        {
+          "name": "switchyard",
+          "version": "0.1.1-g63b011399afc-p2",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "switchyard-0.1.1-g63b011399afc-p2-darwin-arm64.tar.xz",
+          "sha256": "bd09071eeb4874184d6048860b8d4dada818c46b5f0930dc8596a23be2b66408"
+        },
+        {
+          "name": "switchyard",
+          "version": "0.1.1-g63b011399afc-p2",
+          "platform": "linux-amd64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "switchyard-0.1.1-g63b011399afc-p2-linux-amd64.tar.xz",
+          "sha256": "3ae160785002c7239504852ed8d63321b2f3747ea8e7bb62e1366496bcdca095"
+        },
+        {
+          "name": "anthropic-messages-decoder",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "azure-content-safety",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "bedrock-guardrails",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "cedar-auth",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "chat-completions-decoder",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "cluster-router",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "coraza-waf",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "dynamic-fault-injection",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "file-server",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "jwe-decrypt",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "llm-proxy",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "opa",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "openapi-validator",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "openfga",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        },
+        {
+          "name": "saml",
+          "version": "0.15.0-dev-g3a394651506a-p5",
+          "platform": "darwin-arm64",
+          "envoyVersion": "1.40.2",
+          "envoyCommit": "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2",
+          "archive": "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
+          "sha256": "d68134b28ef8f6cbeec9038684928ac3701b95db84d13eeba25e8b99305f2a36"
+        }
+      ]
+    },
     {
       "version": "envoy-1.40.2-boe.2",
       "prerelease": true,
