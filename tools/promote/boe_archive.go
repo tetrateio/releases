@@ -187,8 +187,17 @@ func readBOEArchive(filename, root, inventory, library, platform string) (boeArc
 			out.files[name] = boeProof{int64(len(data)), fmt.Sprintf("%x", sha256.Sum256(data))}
 			continue
 		}
+		pluginFile := root == "composer" && strings.HasPrefix(name, "plugins/")
+		if pluginFile && !strings.HasSuffix(name, "/plugin.so") {
+			proof, err := readBOEChildMetadata(tr, name, h.Size)
+			if err != nil {
+				return out, err
+			}
+			out.files[name] = proof
+			continue
+		}
 		hash := sha256.New()
-		if name == library {
+		if name == library || pluginFile {
 			var prefix [32]byte
 			if _, err := io.ReadFull(io.TeeReader(tr, hash), prefix[:]); err != nil || !boeLibraryPlatform(prefix[:], platform) {
 				return out, fmt.Errorf("%s is not a library for %s", name, platform)

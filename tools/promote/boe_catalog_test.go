@@ -76,7 +76,7 @@ func boeTestReleaseWithNative(t *testing.T, dir string, nativeMutation, mutate f
 	const native = "ip-restriction"
 	const hostVersion = "0.15.0-dev-g3a394651506a-p1"
 	const upstream = "3a394651506a9535a147a5a0d8bd0e436f685372"
-	cat := boeCatalog{Format: 3, Tag: "envoy-1.40.2-boe.2", Envoy: boeRuntime{"1.40.2", strings.Repeat("a", 40)}}
+	cat := boeCatalog{Format: 3, Tag: "envoy-1.40.2-boe.2", Envoy: boeRuntime{"1.40.2", "b2d89e0ae53916f28770771fbdd49c5c99c5c5a2"}}
 	lib := make([]byte, 32)
 	binary.LittleEndian.PutUint32(lib, 0xfeedfacf)
 	binary.LittleEndian.PutUint32(lib[4:], 0x0100000c)

@@ -66,13 +66,20 @@ After promotion, installers and clients can fetch a file at `https://github.com/
 
 ### Verify a Router BoE release
 
-Use this read-only check with access to the source repository and cosign on your path.
+Once the producer has signed the source release, run this read-only check with access to the source repository and cosign on your path.
 
 ```sh
-go run ./tools/promote -product router-boe -tag envoy-1.40.2-boe.2 -dry-run
+go run ./tools/promote -product router-boe -tag envoy-1.40.2-boe.3 -dry-run
 ```
 
-Before publication, expect seven `Verified` lines, a proposed manifest and index, then `Dry run: nothing changed.` IP restriction and Switchyard are native extensions for darwin-arm64 and linux-amd64. The Composer archive supplies Coraza WAF on darwin-arm64 only. The check refuses an existing destination tag, release or manifest.
+Expect seven `Verified` lines, a proposed manifest and index, then `Dry run: nothing changed.` The check refuses an existing destination tag, release or manifest. For this release the index should list 19 targets.
+
+| Package | Platforms | Index entries |
+| --- | --- | --- |
+| IP restriction and Switchyard | darwin-arm64 and linux-amd64 | Two per platform |
+| Composer | darwin-arm64 | 15 enabled Go plugins sharing one archive digest |
+
+The Composer archive contains `composer/libcomposer.so`, a loader, and 16 individual directories under `composer/plugins/`. Each directory contains `plugin.so`, `manifest.yaml` and `config.schema.json`. The loader has no built-in filters. Token Exchange has an inventoried file and a disabled catalog record. It has no factory or index entry.
 
 The distributor signs each archive, the catalog and the checksums. Promotion verifies the annotated source tag, commit, repository ID, workflow identity, exact asset set and archive inventories. It preserves the original bundles. Each archive carries its own license. The public release adds this repository's unsigned `LICENSE`.
 
@@ -84,7 +91,9 @@ Treat the index as a discovery aid. Read the entry's version manifest and verify
 
 #### Review a new package set
 
-Match the exact archive names and platforms in `products.json` to the reviewed producer release. Native catalogs use format 2. A combined format 3 catalog retains the native entries and adds released Composer host records. The first supported host layout pairs `coraza-waf` with `coraza-waf.deferred`. A platform-specific archive must be listed explicitly when the host ships on a subset of platforms. Run `go test ./tools/promote -run BOE` and repeat the dry run for the new signed source tag. A successful promotion check verifies packaging. Qualify the extension's runtime behavior separately before advertising support.
+Match the exact archive names and platforms in `products.json` to the reviewed producer release. List a platform-specific archive explicitly when the host ships on a subset of platforms. Catalog format 4 records native entries and a Composer host with a complete ordered list of children. The publisher checks every file against `composer/host.json`, checks the source and patch records and compares each enabled name with its two factory names. A candidate host cannot be published.
+
+Run `go test ./tools/promote -run BOE` and repeat the dry run for the signed source tag. Before publishing, qualify the compatible installer with the new catalog format. Exercise every enabled plugin on its own and in a shared gateway in both loading orders. A successful packaging check alone cannot establish runtime behavior.
 
 ## Update the Homebrew formula
 

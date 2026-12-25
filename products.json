@@ -117,7 +117,7 @@
       "extraFiles": [
         "extensions.json",
         "switchyard-0.1.1-g63b011399afc-p2-{platform}.tar.xz",
-        "composer-0.15.0-dev-g3a394651506a-p3-darwin-arm64.tar.zst"
+        "composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst"
       ],
       "checksums": "checksums.txt",
       "signature": {

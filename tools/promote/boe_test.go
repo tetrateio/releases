@@ -46,12 +46,12 @@ func TestBOEReleaseFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := ps.Products["router-boe"]
-	const tag = "envoy-1.40.2-boe.2"
+	const tag = "envoy-1.40.2-boe.3"
 	files := p.ExtraFileNames(tag)
 	for _, platform := range p.Platforms {
 		files = append(files, p.AssetName(tag, platform))
 	}
-	want := []string{"composer-0.15.0-dev-g3a394651506a-p3-darwin-arm64.tar.zst",
+	want := []string{"composer-0.15.0-dev-g3a394651506a-p5-darwin-arm64.tar.zst",
 		"extensions.json",
 		"ip-restriction-0.2.0-g3a394651506a-p2-darwin-arm64.tar.xz",
 		"ip-restriction-0.2.0-g3a394651506a-p2-linux-amd64.tar.xz",
