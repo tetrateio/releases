@@ -57,6 +57,8 @@
         "pins.json",
         "core-{version}-{platform}.tar.gz",
         "decision-{version}-{platform}.tar.gz",
+        "files-{version}-{platform}.tar.gz",
+        "guardrails-{version}-{platform}.tar.gz",
         "hello-{version}-{platform}.tar.gz",
         "llm-{version}-{platform}.tar.gz",
         "mcp-{version}-{platform}.tar.gz",
