@@ -107,10 +107,12 @@ func (p Product) PackageFiles(version string) []Package {
 	return out
 }
 
-// ExtraFileNames expands per-platform and version patterns.
+// ExtraFileNames expands per-platform and version patterns. {bareVersion} is
+// the version without its leading v, as Helm chart archives are named.
 func (p Product) ExtraFileNames(version string) []string {
 	var files []string
 	for _, pattern := range p.ExtraFiles {
+		pattern = strings.ReplaceAll(pattern, "{bareVersion}", strings.TrimPrefix(version, "v"))
 		if strings.Contains(pattern, "{platform}") {
 			for _, platform := range p.Platforms {
 				files = append(files, strings.NewReplacer("{version}", version, "{platform}", platform).Replace(pattern))
@@ -138,6 +140,7 @@ func (p Product) UnlistedPlatformAsset(version string, names []string) error {
 		if !strings.Contains(pattern, "{platform}") {
 			continue
 		}
+		pattern = strings.ReplaceAll(pattern, "{bareVersion}", strings.TrimPrefix(version, "v"))
 		q := regexp.QuoteMeta(strings.ReplaceAll(pattern, "{version}", version))
 		q = strings.ReplaceAll(q, regexp.QuoteMeta("{platform}"), "([a-z0-9]+-[a-z0-9_]+)")
 		res = append(res, regexp.MustCompile("^"+q+"$"))
