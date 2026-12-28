@@ -21,15 +21,18 @@ func TestRouterPromotionInventory(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := ps.Products["router"]
-	const tag = "v0.2.0-alpha.13"
+	const tag = "v0.2.0-alpha.14"
 	platforms := []string{"darwin-arm64", "linux-amd64", "linux-arm64"}
 	if !slices.Equal(p.Platforms, platforms) {
 		t.Fatalf("platforms: %v", p.Platforms)
 	}
-	// Core and the default Programs of the Router release. Kubernetes
-	// artifacts are not part of the public Router promotion.
+	// Core, the default Programs, the conformance vectors and the conformance
+	// runner. The charts, the CRD file and kubernetes.json are not promoted.
 	parts := []string{"core", "decision", "files", "guardrails", "hello", "llm", "mcp", "reqlog", "routing", "search", "switchyard", "tare"}
-	want := []string{"catalog.json", "pins.json"}
+	want := []string{"catalog.json", "pins.json", "router-vectors-" + tag + ".tar.gz"}
+	for _, platform := range platforms {
+		want = append(want, "router-conformance-"+tag+"-"+platform)
+	}
 	for _, part := range parts {
 		for _, platform := range platforms {
 			want = append(want, part+"-"+tag+"-"+platform+".tar.gz")
@@ -49,7 +52,7 @@ func TestRouterPromotion(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := ps.Products["router"]
-	tag := "v0.2.0-alpha.13"
+	tag := "v0.2.0-alpha.14"
 	if err := p.CheckTag("v1.2.3-rc-test.1"); err != nil {
 		t.Fatal(err)
 	}
@@ -57,8 +60,8 @@ func TestRouterPromotion(t *testing.T) {
 	for _, pl := range p.Platforms {
 		files = append(files, p.AssetName(tag, pl))
 	}
-	// 2 shared files, 12 part archives per platform, 1 binary per platform.
-	if len(p.Platforms) != 3 || len(files) != 2+12*3+3 {
+	// 3 shared files, 12 part archives and the conformance runner per platform, 1 binary per platform.
+	if len(p.Platforms) != 3 || len(files) != 3+13*3+3 {
 		t.Fatalf("payloads: %d", len(files))
 	}
 	for _, tc := range []struct {
@@ -68,8 +71,8 @@ func TestRouterPromotion(t *testing.T) {
 	}{
 		{name: "success", tag: tag, releaseTag: tag},
 		{name: "missing", tag: tag, releaseTag: tag, missing: "catalog.json", want: "has no catalog.json"},
-		{name: "missing files", tag: tag, releaseTag: tag, missing: "files-v0.2.0-alpha.13-linux-amd64.tar.gz", want: "has no files-v0.2.0-alpha.13-linux-amd64.tar.gz"},
-		{name: "missing guardrails bundle", tag: tag, releaseTag: tag, missing: "guardrails-v0.2.0-alpha.13-darwin-arm64.tar.gz.sigstore.json", want: "has no guardrails-v0.2.0-alpha.13-darwin-arm64.tar.gz.sigstore.json"},
+		{name: "missing files", tag: tag, releaseTag: tag, missing: "files-v0.2.0-alpha.14-linux-amd64.tar.gz", want: "has no files-v0.2.0-alpha.14-linux-amd64.tar.gz"},
+		{name: "missing guardrails bundle", tag: tag, releaseTag: tag, missing: "guardrails-v0.2.0-alpha.14-darwin-arm64.tar.gz.sigstore.json", want: "has no guardrails-v0.2.0-alpha.14-darwin-arm64.tar.gz.sigstore.json"},
 		{name: "missing license", tag: tag, releaseTag: tag, missing: "LICENSE", want: "has no LICENSE"},
 		{name: "missing license bundle", tag: tag, releaseTag: tag, missing: "LICENSE.sigstore.json", want: "has no LICENSE.sigstore.json"},
 		{name: "checksum", tag: tag, releaseTag: tag, badSum: "catalog.json", want: "catalog.json does not match"},
@@ -96,7 +99,7 @@ while [ "$#" -gt 0 ]; do
  --certificate-oidc-issuer) issuer="$2"; shift;; --certificate-github-workflow-repository) repo="$2"; shift;;
  --certificate-github-workflow-ref) ref="$2"; shift;; --certificate-github-workflow-trigger) trigger="$2"; shift;; esac; shift
 done
-[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.13" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.13" ] && [ "$trigger" = push ]
+[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.14" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.14" ] && [ "$trigger" = push ]
 `
 			if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte(script), 0755); err != nil {
 				t.Fatal(err)
@@ -158,7 +161,7 @@ func TestRouterPrerelease(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := ps.Products["router"]
-	tag := "v0.2.0-alpha.13"
+	tag := "v0.2.0-alpha.14"
 	dir := t.TempDir()
 	files := p.ExtraFileNames(tag)
 	for _, pl := range p.Platforms {
@@ -173,7 +176,7 @@ func TestRouterPrerelease(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !m.Prerelease || len(m.ExtraFiles) != 2+12*3 {
+	if !m.Prerelease || len(m.ExtraFiles) != 3+13*3 {
 		t.Fatalf("manifest: %+v", m)
 	}
 	idx := Index{}

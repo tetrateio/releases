@@ -66,7 +66,9 @@
         "routing-{version}-{platform}.tar.gz",
         "search-{version}-{platform}.tar.gz",
         "switchyard-{version}-{platform}.tar.gz",
-        "tare-{version}-{platform}.tar.gz"
+        "tare-{version}-{platform}.tar.gz",
+        "router-vectors-{version}.tar.gz",
+        "router-conformance-{version}-{platform}"
       ],
       "checksums": "checksums.txt",
       "signature": {
