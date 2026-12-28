@@ -68,7 +68,11 @@
         "switchyard-{version}-{platform}.tar.gz",
         "tare-{version}-{platform}.tar.gz",
         "router-vectors-{version}.tar.gz",
-        "router-conformance-{version}-{platform}"
+        "router-conformance-{version}-{platform}",
+        "router-helm-{bareVersion}.tgz",
+        "router-crds-helm-{bareVersion}.tgz",
+        "router-crds-{version}.yaml",
+        "kubernetes.json"
       ],
       "checksums": "checksums.txt",
       "signature": {
