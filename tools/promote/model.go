@@ -112,6 +112,10 @@ func (p Product) PackageFiles(version string) []Package {
 func (p Product) ExtraFileNames(version string) []string {
 	var files []string
 	for _, pattern := range p.ExtraFiles {
+		// Earlier Router releases shipped before the Program authoring kit.
+		if pattern == "router-sdk-{version}.tar.gz" && semver.Compare(version, "v0.2.0-alpha.15") < 0 {
+			continue
+		}
 		pattern = strings.ReplaceAll(pattern, "{bareVersion}", strings.TrimPrefix(version, "v"))
 		if strings.Contains(pattern, "{platform}") {
 			for _, platform := range p.Platforms {
