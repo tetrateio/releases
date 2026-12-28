@@ -67,6 +67,7 @@
         "search-{version}-{platform}.tar.gz",
         "switchyard-{version}-{platform}.tar.gz",
         "tare-{version}-{platform}.tar.gz",
+        "router-sdk-{version}.tar.gz",
         "router-vectors-{version}.tar.gz",
         "router-conformance-{version}-{platform}",
         "router-helm-{bareVersion}.tgz",

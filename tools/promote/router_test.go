@@ -56,7 +56,7 @@ func TestRouterPromotion(t *testing.T) {
 		t.Fatal(err)
 	}
 	p := ps.Products["router"]
-	tag := "v0.2.0-alpha.14"
+	tag := "v0.2.0-alpha.15"
 	if err := p.CheckTag("v1.2.3-rc-test.1"); err != nil {
 		t.Fatal(err)
 	}
@@ -64,8 +64,8 @@ func TestRouterPromotion(t *testing.T) {
 	for _, pl := range p.Platforms {
 		files = append(files, p.AssetName(tag, pl))
 	}
-	// 7 shared files, 12 part archives and the conformance runner per platform, 1 binary per platform.
-	if len(p.Platforms) != 3 || len(files) != 7+13*3+3 {
+	// 8 shared files, 12 part archives and the conformance runner per platform, 1 binary per platform.
+	if len(p.Platforms) != 3 || len(files) != 8+13*3+3 {
 		t.Fatalf("payloads: %d", len(files))
 	}
 	for _, tc := range []struct {
@@ -74,11 +74,14 @@ func TestRouterPromotion(t *testing.T) {
 		releaseTag, tag, want              string
 	}{
 		{name: "success", tag: tag, releaseTag: tag},
+		{name: "missing SDK", tag: tag, releaseTag: tag, missing: "router-sdk-" + tag + ".tar.gz", want: "has no router-sdk-"},
+		{name: "missing SDK bundle", tag: tag, releaseTag: tag, missing: "router-sdk-" + tag + ".tar.gz.sigstore.json", want: "has no router-sdk-" + tag + ".tar.gz.sigstore.json"},
+		{name: "changed SDK", tag: tag, releaseTag: tag, badSum: "router-sdk-" + tag + ".tar.gz", want: "does not match"},
 		{name: "missing", tag: tag, releaseTag: tag, missing: "catalog.json", want: "has no catalog.json"},
-		{name: "missing files", tag: tag, releaseTag: tag, missing: "files-v0.2.0-alpha.14-linux-amd64.tar.gz", want: "has no files-v0.2.0-alpha.14-linux-amd64.tar.gz"},
-		{name: "missing guardrails bundle", tag: tag, releaseTag: tag, missing: "guardrails-v0.2.0-alpha.14-darwin-arm64.tar.gz.sigstore.json", want: "has no guardrails-v0.2.0-alpha.14-darwin-arm64.tar.gz.sigstore.json"},
-		{name: "missing chart", tag: tag, releaseTag: tag, missing: "router-helm-0.2.0-alpha.14.tgz", want: "has no router-helm-0.2.0-alpha.14.tgz"},
-		{name: "missing CRD bundle", tag: tag, releaseTag: tag, missing: "router-crds-v0.2.0-alpha.14.yaml.sigstore.json", want: "has no router-crds-v0.2.0-alpha.14.yaml.sigstore.json"},
+		{name: "missing files", tag: tag, releaseTag: tag, missing: "files-v0.2.0-alpha.15-linux-amd64.tar.gz", want: "has no files-v0.2.0-alpha.15-linux-amd64.tar.gz"},
+		{name: "missing guardrails bundle", tag: tag, releaseTag: tag, missing: "guardrails-v0.2.0-alpha.15-darwin-arm64.tar.gz.sigstore.json", want: "has no guardrails-v0.2.0-alpha.15-darwin-arm64.tar.gz.sigstore.json"},
+		{name: "missing chart", tag: tag, releaseTag: tag, missing: "router-helm-0.2.0-alpha.15.tgz", want: "has no router-helm-0.2.0-alpha.15.tgz"},
+		{name: "missing CRD bundle", tag: tag, releaseTag: tag, missing: "router-crds-v0.2.0-alpha.15.yaml.sigstore.json", want: "has no router-crds-v0.2.0-alpha.15.yaml.sigstore.json"},
 		{name: "missing license", tag: tag, releaseTag: tag, missing: "LICENSE", want: "has no LICENSE"},
 		{name: "missing license bundle", tag: tag, releaseTag: tag, missing: "LICENSE.sigstore.json", want: "has no LICENSE.sigstore.json"},
 		{name: "checksum", tag: tag, releaseTag: tag, badSum: "catalog.json", want: "catalog.json does not match"},
@@ -105,7 +108,7 @@ while [ "$#" -gt 0 ]; do
  --certificate-oidc-issuer) issuer="$2"; shift;; --certificate-github-workflow-repository) repo="$2"; shift;;
  --certificate-github-workflow-ref) ref="$2"; shift;; --certificate-github-workflow-trigger) trigger="$2"; shift;; esac; shift
 done
-[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.14" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.14" ] && [ "$trigger" = push ]
+[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.15" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.15" ] && [ "$trigger" = push ]
 `
 			if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte(script), 0755); err != nil {
 				t.Fatal(err)
