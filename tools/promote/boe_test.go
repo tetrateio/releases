@@ -16,7 +16,7 @@ func TestBOETags(t *testing.T) {
 		if err := p.CheckTag(tag); err != nil {
 			t.Fatal(err)
 		}
-		if err := idx.Add(IndexVersion{Version: tag, Prerelease: true}); err != nil {
+		if err := idx.Add(IndexVersion{Version: tag, Prerelease: true}, ""); err != nil {
 			t.Fatal(err)
 		}
 	}

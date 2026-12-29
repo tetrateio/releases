@@ -40,13 +40,24 @@ type Product struct {
 	Platforms    []string `json:"platforms"`
 	// StrictPlatforms makes promotion refuse a source release that has a
 	// binary or per-platform file for a platform not in Platforms.
-	StrictPlatforms bool      `json:"strictPlatforms,omitempty"`
-	Asset           string    `json:"asset"`
-	ExtraFiles      []string  `json:"extraFiles,omitempty"`
-	Checksums       string    `json:"checksums"`
-	Signature       Signature `json:"signature"`
-	Packages        *Packages `json:"packages,omitempty"`
+	StrictPlatforms bool `json:"strictPlatforms,omitempty"`
+	// Order is how the index orders the versions and picks the latest
+	// stable release and prerelease. Empty orders by semantic version.
+	// "published" also orders by semantic version, except that two
+	// prereleases of the same major.minor.patch are ordered by the time
+	// they were promoted here, newest first. It is for a product whose
+	// prerelease tags do not sort by age, such as v0.17.0-pre6e631b8.
+	Order      string    `json:"order,omitempty"`
+	Asset      string    `json:"asset"`
+	ExtraFiles []string  `json:"extraFiles,omitempty"`
+	Checksums  string    `json:"checksums"`
+	Signature  Signature `json:"signature"`
+	Packages   *Packages `json:"packages,omitempty"`
 }
+
+// OrderPublished orders the prereleases of one version by the time each
+// was promoted.
+const OrderPublished = "published"
 
 // Packages are the Linux packages of each release, one per platform and
 // format.
@@ -62,6 +73,11 @@ type Signature struct {
 	Issuer   string `json:"issuer"`
 	Identity string `json:"identity"`
 	Trigger  string `json:"trigger"`
+	// Ref is the git ref of the workflow run that signed, as the
+	// certificate records it. Empty is refs/tags/{version}: the release tag
+	// itself. A product that signs from a branch, such as refs/heads/main,
+	// names it here.
+	Ref string `json:"ref,omitempty"`
 }
 
 func loadProducts(path string) (Products, error) {
@@ -78,7 +94,23 @@ func loadProducts(path string) (Products, error) {
 	if p.SchemaVersion != 1 {
 		return p, fmt.Errorf("%s: schemaVersion %d is not 1", path, p.SchemaVersion)
 	}
+	for name, pr := range p.Products {
+		if err := pr.check(); err != nil {
+			return p, fmt.Errorf("%s: products.%s: %w", path, name, err)
+		}
+	}
 	return p, nil
+}
+
+// check refuses an order or a signer ref that promotion does not know.
+func (p Product) check() error {
+	if p.Order != "" && p.Order != OrderPublished {
+		return fmt.Errorf("order %q is not empty or %q", p.Order, OrderPublished)
+	}
+	if r := p.Signature.Ref; r != "" && !strings.HasPrefix(r, "refs/tags/") && !strings.HasPrefix(r, "refs/heads/") {
+		return fmt.Errorf("signature.ref %q is not a refs/tags/ or refs/heads/ ref", r)
+	}
+	return nil
 }
 
 // AssetName is the file name of the binary of a version for a platform.
@@ -176,6 +208,15 @@ func versionKey(tag string) string {
 		return "v" + v
 	}
 	return tag
+}
+
+// WorkflowRef is the git ref that the certificate of a version must name.
+func (p Product) WorkflowRef(version string) string {
+	ref := p.Signature.Ref
+	if ref == "" {
+		ref = "refs/tags/{version}"
+	}
+	return strings.ReplaceAll(ref, "{version}", version)
 }
 
 // CheckTag refuses a tag that the product does not release.
@@ -332,10 +373,10 @@ func loadIndex(path, product string) (Index, error) {
 	return idx, nil
 }
 
-// Add puts a version into the index, keeps the versions newest first by
-// semantic version and recomputes the latest stable and prerelease. Adding
-// a version that is already there with the same manifest is a no-op.
-func (idx *Index) Add(v IndexVersion) error {
+// Add puts a version into the index, keeps the versions newest first in the
+// order of the product and recomputes the latest stable and prerelease.
+// Adding a version that is already there with the same manifest is a no-op.
+func (idx *Index) Add(v IndexVersion, order string) error {
 	if idx.Product == boeProduct {
 		if err := checkBOETargets(idx.Versions, v); err != nil {
 			return err
@@ -351,7 +392,7 @@ func (idx *Index) Add(v IndexVersion) error {
 	}
 	idx.Versions = append(idx.Versions, v)
 	sort.SliceStable(idx.Versions, func(i, j int) bool {
-		return semver.Compare(versionKey(idx.Versions[i].Version), versionKey(idx.Versions[j].Version)) > 0
+		return newer(idx.Versions[i], idx.Versions[j], order)
 	})
 	idx.Latest = Latest{}
 	for _, e := range idx.Versions {
@@ -365,6 +406,24 @@ func (idx *Index) Add(v IndexVersion) error {
 		}
 	}
 	return nil
+}
+
+// newer reports whether a sorts before b in the index of a product with
+// the given order.
+func newer(a, b IndexVersion, order string) bool {
+	ka, kb := versionKey(a.Version), versionKey(b.Version)
+	if order == OrderPublished && baseVersion(ka) == baseVersion(kb) &&
+		semver.Prerelease(ka) != "" && semver.Prerelease(kb) != "" &&
+		!a.PublishedAt.Equal(b.PublishedAt) {
+		return a.PublishedAt.After(b.PublishedAt)
+	}
+	return semver.Compare(ka, kb) > 0
+}
+
+// baseVersion is vMAJOR.MINOR.PATCH of a version, without its prerelease.
+func baseVersion(v string) string {
+	c := semver.Canonical(v)
+	return strings.TrimSuffix(c, semver.Prerelease(c))
 }
 
 func writeJSON(path string, v any) error {

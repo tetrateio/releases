@@ -138,7 +138,7 @@ func TestBOETargetMapping(t *testing.T) {
 	idx := Index{Product: boeProduct}
 	v := IndexVersion{Version: cat.Tag, Manifest: cat.Tag + ".json", Prerelease: true, Extensions: targets}
 	for range 2 {
-		if err := idx.Add(v); err != nil {
+		if err := idx.Add(v, ""); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -149,11 +149,11 @@ func TestBOETargetMapping(t *testing.T) {
 	v.Manifest = v.Version + ".json"
 	v.Extensions = slices.Clone(targets)
 	v.Extensions[1].SHA256 = strings.Repeat("f", 64)
-	if err := idx.Add(v); err == nil || len(idx.Versions) != 1 {
+	if err := idx.Add(v, ""); err == nil || len(idx.Versions) != 1 {
 		t.Fatal("conflicting bytes accepted")
 	}
 	v.Extensions[1] = targets[1]
-	if err := idx.Add(v); err != nil {
+	if err := idx.Add(v, ""); err != nil {
 		t.Fatal(err)
 	}
 	if *idx.Latest.Prerelease != v.Version {
