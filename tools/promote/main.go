@@ -238,7 +238,7 @@ func run(ctx context.Context, dir, repo, name, tag string, dryRun bool) error {
 		}
 		want = append(want, "LICENSE")
 	}
-	if err := idx.Add(entry); err != nil {
+	if err := idx.Add(entry, p.Order); err != nil {
 		return err
 	}
 	if dryRun {
@@ -449,7 +449,7 @@ func cosignVerify(ctx context.Context, p Product, work, file, identity, tag, com
 		"--certificate-identity", identity,
 		"--certificate-oidc-issuer", p.Signature.Issuer,
 		"--certificate-github-workflow-repository", p.Source,
-		"--certificate-github-workflow-ref", "refs/tags/" + tag,
+		"--certificate-github-workflow-ref", p.WorkflowRef(tag),
 		"--certificate-github-workflow-trigger", p.Signature.Trigger}
 	if p.Source == boeSource {
 		args = append(args, "--certificate-github-workflow-sha", commit)
