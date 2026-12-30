@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "product": "router",
+  "version": "v0.2.0-alpha.18",
+  "prerelease": true,
+  "publishedAt": "2026-12-30T10:26:18.42565Z",
+  "source": {
+    "repo": "tetrateio/router",
+    "tag": "v0.2.0-alpha.18",
+    "commit": "12915c80efae56ba97ba8c7921e810a8466a5eb8",
+    "publishedAt": "2026-12-30T10:21:35Z"
+  },
+  "signer": {
+    "issuer": "https://token.actions.githubusercontent.com",
+    "identity": "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.18"
+  },
+  "release": "https://github.com/tetrateio/releases/releases/tag/router/v0.2.0-alpha.18",
+  "assets": [
+    {
+      "name": "router-v0.2.0-alpha.18-darwin-arm64",
+      "platform": "darwin-arm64",
+      "sha256": "e79e86ccea93bcaf1cc45ec40af3db451198e95c05f768cd3dc81aec8066e3a0",
+      "size": 59248658,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-darwin-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-darwin-arm64.sigstore.json"
+    },
+    {
+      "name": "router-v0.2.0-alpha.18-linux-amd64",
+      "platform": "linux-amd64",
+      "sha256": "ebc7fa507c7c3cfa9050a3a7ff804ed856794a736c372cdc7c751077549d355a",
+      "size": 62480508,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-linux-amd64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-linux-amd64.sigstore.json"
+    },
+    {
+      "name": "router-v0.2.0-alpha.18-linux-arm64",
+      "platform": "linux-arm64",
+      "sha256": "78ef787eaa113c7d6c24eafdff059a61952d7fafe188a99c2b4654e0b960f105",
+      "size": 57737340,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-linux-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-v0.2.0-alpha.18-linux-arm64.sigstore.json"
+    }
+  ],
+  "extraFiles": [
+    {
+      "name": "catalog.json",
+      "sha256": "b283b2c66728ed477af837d6110b9a10ae776df9a461eef93ba32f227c6b7a78",
+      "size": 42887,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/catalog.json",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/catalog.json.sigstore.json"
+    },
+    {
+      "name": "pins.json",
+      "sha256": "8674db41a43bda50b37421c21162e565175490b96e6edf98bc87ccf4bdc00645",
+      "size": 25844,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/pins.json",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/pins.json.sigstore.json"
+    },
+    {
+      "name": "core-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "37d47fdf414234375723826893f19ab8f9100083aa1c9f0dc25690ad45f4332f",
+      "size": 1585991,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "core-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "05468441bc7529b70d9549daf73b064a4e61926282bb72edeead2252b95481d4",
+      "size": 1563420,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "core-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "492157e74470d89b9f7627358e9054bb5377aabf39c8082868413a46d761dd81",
+      "size": 1475763,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/core-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "decision-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "bf28db2c948840cb2434a7c6f98c6cbadc8c885ff54011e22be4f849ce0dc5a2",
+      "size": 323968,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "decision-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "fbf3603bf56eeee714597e18b4d0807f7e862450fb3e3dbb997d4b2e1c30e48d",
+      "size": 328121,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "decision-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "56dcd4138296d01280bcc6195e03618a9ec22926c66bd73bfb9b19c07d93a009",
+      "size": 316955,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/decision-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "files-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "ef48ecc08bf31c714bf096de4236309cdcf233e2c06ff89f870985ac3da6a92f",
+      "size": 458211,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "files-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "d315fb334f0b7eeffcd89ecdb4c81d31bf275b75ce77f6a08e597a1c42d94cbc",
+      "size": 455186,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "files-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "31d531cc7e584599399a9dc3135f4c414eb1e64bbce30a5617d5c9265d464bb0",
+      "size": 437462,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/files-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "guardrails-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "0e5ba38e49c7b1b5a02b27fe0ee31597492f4a5bf6c6a91bdb8293c8b9eab1c0",
+      "size": 403682,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "guardrails-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "ac0d09326c7c369d3a93ef2b4659edbe70024186c1fba57db2191a9fa8c5a04f",
+      "size": 401078,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "guardrails-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "fdc5f951b21d25d0952a6353f16466881602ae5f7bd837cecdc4ebacfc1a40dc",
+      "size": 389194,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/guardrails-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "hello-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "f36736a5387e6a052f6a8c24c3c7cd48fe7d49cde8a725cd21aae7fbf6da19b8",
+      "size": 256380,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "hello-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "e8b14737d6c022d8dfca5d17ffd91148c43b3c1ca0f0f4c8ce31fb5c69dfe392",
+      "size": 257451,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "hello-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "48bc90751abb6ac10ce626ee2f8daf8635eba2ef4a026f17e75d5d989b89ac7d",
+      "size": 248992,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/hello-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "llm-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "1c0f899080ba23f50ced5a06df6d47ee86a2ff6a22d921450e5449007d2eb0d3",
+      "size": 1741770,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "llm-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "35a110e0ec1cad2ad8fa950ac17f02c792f79f7ece549585f21d7d8a71ea0f72",
+      "size": 1700552,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "llm-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "d93bf7ab9881ee3a65ac87f40c593498c95448fa3a14a5d752c96fba4b0ab985",
+      "size": 1637620,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/llm-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "mcp-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "0fffbbbda5deb52a597a2b3df5cffa1bcb311783d4e7f46dc4dc0f460a01367d",
+      "size": 1263463,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "mcp-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "741941436e944bf6bc55d51d9c5fce37994dc815c2f34506aa2b45ceae84c8cf",
+      "size": 1229729,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "mcp-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "2d7ffbe02c85b7472a9191d31262f7fd3caad456fe60ac913219e0d4c101d003",
+      "size": 1177215,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/mcp-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "reqlog-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "cad0e57cee5c11f7b071ea63db29437500d42df1e0dd1ac2999e09cb09d4b8d6",
+      "size": 612630,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "reqlog-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "997050802d9c697dfb2a84fdbbe995508b4fc8164c0c191c9f16b8ef8be7f3d5",
+      "size": 601004,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "reqlog-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "4608719ce9f814c00d709ca72bd964b1d0801c2bbd44188ab5fe4d84ca388f87",
+      "size": 586842,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/reqlog-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "routing-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "0cc0127967b9f680cd3097683c8c9132af7b717d74c11faa6ea54fd26addc0e2",
+      "size": 363027,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "routing-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "dc53a131e7627de978cefdd7a6f478745c52a570c87aa6cdcc82be0f43db503a",
+      "size": 368164,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "routing-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "246454753c08606d40b5184ae34552700e1b40513aaf18e325126be49e944b21",
+      "size": 356391,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/routing-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "search-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "f86e2edf427f91f8dffca0dec87668592d6ecdbff2a4895a85ecd28108d994cd",
+      "size": 314530,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "search-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "5dfe2b8f3be6d36f02ecbf41d5e4cad644af2f1a0d18b4b6ec0689d63a768979",
+      "size": 314089,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "search-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "2cf4c22092026565896918be82b9109075c592b644d825f5a67b9ba22982f713",
+      "size": 303542,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/search-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "switchyard-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "d333aa74c79dc3e173a209154766c644ceaebfd88050c5035a6b61068796e45a",
+      "size": 4244711,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "switchyard-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "62b08e60861f471ef12bbc57819807f6f0b5c0fa7450bc605fc11b2ba19861eb",
+      "size": 4094970,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "switchyard-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "116af1d0e26bc22f3bdc01ae953005676f045144a59a0d05013ac67530af7aba",
+      "size": 3838978,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/switchyard-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "tare-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "sha256": "4a967466b4067a359811d461060ee2600420726bb51dc35a557606477a88e6ac",
+      "size": 443427,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-darwin-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-darwin-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "tare-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "sha256": "8604585d020181b88265692b05f9af96101c71c8a8b10b37da912ca6b0a87e63",
+      "size": 438378,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-linux-amd64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-linux-amd64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "tare-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "sha256": "5692608be8b52f9f9c26ac2d630a290b9ce7e72b1aff657e619663932102e444",
+      "size": 422943,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-linux-arm64.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/tare-v0.2.0-alpha.18-linux-arm64.tar.gz.sigstore.json"
+    },
+    {
+      "name": "router-sdk-v0.2.0-alpha.18.tar.gz",
+      "sha256": "84cb00dfb6683180c3086225827838b87f0b0806688604b108f3055c220900f0",
+      "size": 29098,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-sdk-v0.2.0-alpha.18.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-sdk-v0.2.0-alpha.18.tar.gz.sigstore.json"
+    },
+    {
+      "name": "router-vectors-v0.2.0-alpha.18.tar.gz",
+      "sha256": "2676e51e161372d85462b280e93286eff3cc0f3d915aa60fa49eb7ab8a4d822e",
+      "size": 12432,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-vectors-v0.2.0-alpha.18.tar.gz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-vectors-v0.2.0-alpha.18.tar.gz.sigstore.json"
+    },
+    {
+      "name": "router-conformance-v0.2.0-alpha.18-darwin-arm64",
+      "sha256": "72a28db98cf549ad4d2ebc859d0b08d2820b1a34b8ee21fa93a4615f19af72cc",
+      "size": 7389746,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-darwin-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-darwin-arm64.sigstore.json"
+    },
+    {
+      "name": "router-conformance-v0.2.0-alpha.18-linux-amd64",
+      "sha256": "8c1e654a3489ac6cbbb09e8a03ba8ef52dc0b47e068ad6eefc9663535778feaf",
+      "size": 7839868,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-linux-amd64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-linux-amd64.sigstore.json"
+    },
+    {
+      "name": "router-conformance-v0.2.0-alpha.18-linux-arm64",
+      "sha256": "50d977741e7e56eed0e1b2932d8127bd660079253cb898d8d4bb52a29af20ace",
+      "size": 7209084,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-linux-arm64",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-conformance-v0.2.0-alpha.18-linux-arm64.sigstore.json"
+    },
+    {
+      "name": "router-helm-0.2.0-alpha.18.tgz",
+      "sha256": "36a5089f83f18c00ef380193bfbf2fda07be7df008ed262d7923df2742fbdbde",
+      "size": 204683,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-helm-0.2.0-alpha.18.tgz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-helm-0.2.0-alpha.18.tgz.sigstore.json"
+    },
+    {
+      "name": "router-crds-helm-0.2.0-alpha.18.tgz",
+      "sha256": "bd62713dcb873e713a49eb5127f52d8aae76deccc80f1b7d25cf60b9867c37c0",
+      "size": 7987,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-crds-helm-0.2.0-alpha.18.tgz",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-crds-helm-0.2.0-alpha.18.tgz.sigstore.json"
+    },
+    {
+      "name": "router-crds-v0.2.0-alpha.18.yaml",
+      "sha256": "183c715d690bbe39083b5890454f5aada01a98c764c4f3acff17d38d21717821",
+      "size": 83950,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-crds-v0.2.0-alpha.18.yaml",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/router-crds-v0.2.0-alpha.18.yaml.sigstore.json"
+    },
+    {
+      "name": "kubernetes.json",
+      "sha256": "ec5d05bd814af8d107dde44b71be0cb7210204ff2e2008b3601ac0021b83ac12",
+      "size": 1344,
+      "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/kubernetes.json",
+      "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/kubernetes.json.sigstore.json"
+    }
+  ],
+  "checksums": {
+    "name": "checksums.txt",
+    "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/checksums.txt",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/checksums.txt.sigstore.json"
+  },
+  "license": {
+    "name": "LICENSE",
+    "url": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/LICENSE",
+    "bundle": "https://github.com/tetrateio/releases/releases/download/router/v0.2.0-alpha.18/LICENSE.sigstore.json"
+  }
+}
