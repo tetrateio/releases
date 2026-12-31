@@ -73,7 +73,12 @@
         "router-helm-{bareVersion}.tgz",
         "router-crds-helm-{bareVersion}.tgz",
         "router-crds-{version}.yaml",
-        "kubernetes.json"
+        "kubernetes.json",
+        "router-sbom-{version}-{platform}.spdx.json",
+        "router-sbom-{version}-controller-linux-amd64.spdx.json",
+        "router-sbom-{version}-controller-linux-arm64.spdx.json",
+        "router-sbom-{version}-dataplane-linux-amd64.spdx.json",
+        "router-sbom-{version}-dataplane-linux-arm64.spdx.json"
       ],
       "checksums": "checksums.txt",
       "signature": {

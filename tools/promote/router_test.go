@@ -91,69 +91,10 @@ func TestRouterPromotion(t *testing.T) {
 		{name: "invalid tag", tag: "v0.2.0/evil", want: "not a release tag"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			dir := t.TempDir()
-			b, err := os.ReadFile("../../products.json")
-			if err != nil {
-				t.Fatal(err)
-			}
-			if err = os.WriteFile(filepath.Join(dir, "products.json"), b, 0644); err != nil {
-				t.Fatal(err)
-			}
-			bin := t.TempDir()
-			script := `#!/bin/sh
-bundle=""; identity=""; issuer=""; repo=""; ref=""; trigger=""
-while [ "$#" -gt 0 ]; do
- case "$1" in
- --bundle) bundle="$2"; shift;; --certificate-identity) identity="$2"; shift;;
- --certificate-oidc-issuer) issuer="$2"; shift;; --certificate-github-workflow-repository) repo="$2"; shift;;
- --certificate-github-workflow-ref) ref="$2"; shift;; --certificate-github-workflow-trigger) trigger="$2"; shift;; esac; shift
-done
-[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/v0.2.0-alpha.15" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/v0.2.0-alpha.15" ] && [ "$trigger" = push ]
-`
-			if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte(script), 0755); err != nil {
-				t.Fatal(err)
-			}
-			t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
-			contents := map[string]string{}
-			files := append(append([]string{}, files...), "LICENSE")
-			var sums strings.Builder
-			for _, f := range files {
-				contents[f] = "bytes " + f
-				h := sha256.Sum256([]byte(contents[f]))
-				if f == tc.badSum {
-					h = sha256.Sum256([]byte("wrong"))
-				}
-				fmt.Fprintf(&sums, "%x  %s\n", h, f)
-				contents[p.BundleName(f)] = "good"
-			}
-			contents[p.Checksums] = sums.String()
-			contents[p.BundleName(p.Checksums)] = "good"
-			if tc.badIdentity != "" {
-				contents[p.BundleName(tc.badIdentity)] = "wrong"
-			}
-			delete(contents, tc.missing)
-			var server *httptest.Server
-			server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-				switch {
-				case strings.Contains(r.URL.Path, "/releases/tags/"):
-					rel := Release{Tag: tc.releaseTag, Draft: tc.draft, Prerelease: true}
-					for f := range contents {
-						rel.Assets = append(rel.Assets, ReleaseAsset{Name: f, URL: server.URL + "/asset/" + f})
-					}
-					json.NewEncoder(w).Encode(rel)
-				case strings.Contains(r.URL.Path, "/git/ref/tags/"):
-					fmt.Fprint(w, `{"object":{"sha":"abc","type":"commit"}}`)
-				case strings.HasPrefix(r.URL.Path, "/asset/"):
-					fmt.Fprint(w, contents[strings.TrimPrefix(r.URL.Path, "/asset/")])
-				default:
-					http.NotFound(w, r)
-				}
-			}))
-			defer server.Close()
-			old := githubClient
-			githubClient = func() (*GitHub, error) { return &GitHub{API: server.URL, HTTP: server.Client()}, nil }
-			defer func() { githubClient = old }()
-			err = run(context.Background(), dir, "tetrateio/releases", "router", tc.tag, true)
+			err := dryRunRouter(t, p, routerSource{
+				tag: tc.tag, releaseTag: tc.releaseTag, draft: tc.draft,
+				missing: tc.missing, badSum: tc.badSum, badIdentity: tc.badIdentity,
+			})
 			if tc.want == "" && err != nil {
 				t.Fatal(err)
 			}
@@ -162,6 +103,175 @@ done
 			}
 		})
 	}
+}
+
+type routerSource struct {
+	tag, releaseTag, missing, badSum, badIdentity, extra string
+	draft                                                bool
+}
+
+func dryRunRouter(t *testing.T, p Product, src routerSource) error {
+	t.Helper()
+	dir := t.TempDir()
+	b, err := os.ReadFile("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "products.json"), b, 0644); err != nil {
+		t.Fatal(err)
+	}
+	bin := t.TempDir()
+	script := `#!/bin/sh
+bundle=""; identity=""; issuer=""; repo=""; ref=""; trigger=""
+while [ "$#" -gt 0 ]; do
+ case "$1" in
+ --bundle) bundle="$2"; shift;; --certificate-identity) identity="$2"; shift;;
+ --certificate-oidc-issuer) issuer="$2"; shift;; --certificate-github-workflow-repository) repo="$2"; shift;;
+ --certificate-github-workflow-ref) ref="$2"; shift;; --certificate-github-workflow-trigger) trigger="$2"; shift;; esac; shift
+done
+[ "$(cat "$bundle")" = good ] && [ "$identity" = "https://github.com/tetrateio/router/.github/workflows/release.yml@refs/tags/TAG" ] && [ "$issuer" = "https://token.actions.githubusercontent.com" ] && [ "$repo" = "tetrateio/router" ] && [ "$ref" = "refs/tags/TAG" ] && [ "$trigger" = push ]
+`
+	script = strings.ReplaceAll(script, "TAG", src.tag)
+	if err := os.WriteFile(filepath.Join(bin, "cosign"), []byte(script), 0755); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
+	contents := map[string]string{}
+	files := append(p.ExtraFileNames(src.tag), "LICENSE")
+	for _, pl := range p.Platforms {
+		files = append(files, p.AssetName(src.tag, pl))
+	}
+	var sums strings.Builder
+	for _, f := range files {
+		contents[f] = "bytes " + f
+		h := sha256.Sum256([]byte(contents[f]))
+		if f == src.badSum {
+			h = sha256.Sum256([]byte("wrong"))
+		}
+		fmt.Fprintf(&sums, "%x  %s\n", h, f)
+		contents[p.BundleName(f)] = "good"
+	}
+	contents[p.Checksums] = sums.String()
+	contents[p.BundleName(p.Checksums)] = "good"
+	if src.badIdentity != "" {
+		contents[p.BundleName(src.badIdentity)] = "wrong"
+	}
+	delete(contents, src.missing)
+	if src.extra != "" {
+		contents[src.extra] = "unlisted"
+	}
+	var server *httptest.Server
+	server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case strings.Contains(r.URL.Path, "/releases/tags/"):
+			rel := Release{Tag: src.releaseTag, Draft: src.draft, Prerelease: true}
+			for f := range contents {
+				rel.Assets = append(rel.Assets, ReleaseAsset{Name: f, URL: server.URL + "/asset/" + f})
+			}
+			json.NewEncoder(w).Encode(rel)
+		case strings.Contains(r.URL.Path, "/git/ref/tags/"):
+			fmt.Fprint(w, `{"object":{"sha":"abc","type":"commit"}}`)
+		case strings.HasPrefix(r.URL.Path, "/asset/"):
+			fmt.Fprint(w, contents[strings.TrimPrefix(r.URL.Path, "/asset/")])
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+	old := githubClient
+	githubClient = func() (*GitHub, error) { return &GitHub{API: server.URL, HTTP: server.Client()}, nil }
+	defer func() { githubClient = old }()
+	return run(context.Background(), dir, "tetrateio/releases", "router", src.tag, true)
+}
+
+func routerSBOMs(tag string) []string {
+	var out []string
+	for _, subject := range []string{
+		"darwin-arm64", "linux-amd64", "linux-arm64",
+		"controller-linux-amd64", "controller-linux-arm64",
+		"dataplane-linux-amd64", "dataplane-linux-arm64",
+	} {
+		out = append(out, "router-sbom-"+tag+"-"+subject+".spdx.json")
+	}
+	return out
+}
+
+func TestRouterSBOMInventory(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ps.Products["router"]
+	for _, tc := range []struct {
+		tag  string
+		want bool
+	}{
+		{"v0.1.0", false},
+		{"v0.2.0-alpha.3", false},
+		{"v0.2.0-alpha.21", false},
+		{"v0.2.0-alpha.22", true},
+		{"v0.2.0-alpha.100", true},
+		{"v0.2.0-rc.1", true},
+		{"v0.2.0", true},
+		{"v0.3.0-alpha.1", true},
+	} {
+		var got []string
+		for _, f := range p.ExtraFileNames(tc.tag) {
+			if strings.HasPrefix(f, "router-sbom-") {
+				got = append(got, f)
+			}
+		}
+		var want []string
+		if tc.want {
+			want = routerSBOMs(tc.tag)
+		}
+		slices.Sort(got)
+		slices.Sort(want)
+		if !slices.Equal(got, want) {
+			t.Errorf("%s:\n got %v\nwant %v", tc.tag, got, want)
+		}
+	}
+}
+
+func TestRouterSBOMPromotion(t *testing.T) {
+	ps, err := loadProducts("../../products.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := ps.Products["router"]
+	const tag = "v0.2.0-alpha.22"
+	refused := func(t *testing.T, src routerSource, want string) {
+		t.Helper()
+		src.tag, src.releaseTag = tag, tag
+		if err := dryRunRouter(t, p, src); err == nil || !strings.Contains(err.Error(), want) {
+			t.Fatalf("got %v, want %s", err, want)
+		}
+	}
+	t.Run("success", func(t *testing.T) {
+		if err := dryRunRouter(t, p, routerSource{tag: tag, releaseTag: tag}); err != nil {
+			t.Fatal(err)
+		}
+	})
+	for _, doc := range routerSBOMs(tag) {
+		bundle := doc + ".sigstore.json"
+		t.Run(doc, func(t *testing.T) {
+			refused(t, routerSource{missing: doc}, "has no "+doc)
+			refused(t, routerSource{missing: bundle}, "has no "+bundle)
+			refused(t, routerSource{badSum: doc}, doc+" does not match")
+			refused(t, routerSource{badIdentity: doc}, "signature of "+doc+" does not verify")
+		})
+	}
+	unlisted := "router-sbom-" + tag + "-windows-amd64.spdx.json"
+	t.Run("unlisted platform", func(t *testing.T) {
+		refused(t, routerSource{extra: unlisted}, unlisted+" for platform windows-amd64")
+	})
+	t.Run("earlier release", func(t *testing.T) {
+		const old = "v0.2.0-alpha.21"
+		extra := "router-sbom-" + old + "-windows-amd64.spdx.json"
+		if err := dryRunRouter(t, p, routerSource{tag: old, releaseTag: old, extra: extra}); err != nil {
+			t.Fatal(err)
+		}
+	})
 }
 
 func TestRouterPrerelease(t *testing.T) {
