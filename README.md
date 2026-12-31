@@ -62,6 +62,8 @@ The tool downloads the release from the source repository and verifies every fil
 
 Starting at `v0.2.0-alpha.15`, include the matching `router-sdk-{version}.tar.gz` and its signature bundle. The kit is an optional download for Program authors. Verify the source inventory and test all five project templates without private repository access before promotion. Earlier releases keep their original inventory.
 
+Starting at `v0.2.0-alpha.22`, a Router release has an SPDX document `router-sbom-{version}-{subject}.spdx.json` and its signature bundle for each of `darwin-arm64`, `linux-amd64`, `linux-arm64`, `controller-linux-amd64`, `controller-linux-arm64`, `dataplane-linux-amd64` and `dataplane-linux-arm64`. Promotion refuses a release that lacks one of them.
+
 Use `go run ./tools/promote -product router -tag v0.2.0-alpha.4 -dry-run` to verify a release before promotion. Remove `-dry-run` only when ready to publish. The release includes the Router binaries, catalog, pins, program archives, conformance vectors and runners, Helm charts, CRD file, `kubernetes.json`, checksums and their original signature bundles. The signer remains the Router release workflow. Router releases from v0.2.0-alpha.6 support darwin-arm64, linux-amd64 and linux-arm64. Earlier releases have the first two.
 
 After promotion, installers and clients can fetch a file at `https://github.com/tetrateio/releases/releases/download/router/<version>/<file>`. For example, the binary is `router-v0.2.0-alpha.4-linux-amd64` under `router/v0.2.0-alpha.4/`. Router's installer and tetrate must be updated separately to use these public URLs.

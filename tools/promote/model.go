@@ -112,8 +112,7 @@ func (p Product) PackageFiles(version string) []Package {
 func (p Product) ExtraFileNames(version string) []string {
 	var files []string
 	for _, pattern := range p.ExtraFiles {
-		// Earlier Router releases shipped before the Program authoring kit.
-		if pattern == "router-sdk-{version}.tar.gz" && semver.Compare(version, "v0.2.0-alpha.15") < 0 {
+		if !shipped(pattern, version) {
 			continue
 		}
 		pattern = strings.ReplaceAll(pattern, "{bareVersion}", strings.TrimPrefix(version, "v"))
@@ -126,6 +125,18 @@ func (p Product) ExtraFileNames(version string) []string {
 		}
 	}
 	return files
+}
+
+func shipped(pattern, version string) bool {
+	switch {
+	// Program authoring kit
+	case pattern == "router-sdk-{version}.tar.gz":
+		return semver.Compare(version, "v0.2.0-alpha.15") >= 0
+	// SBOM documents
+	case strings.HasPrefix(pattern, "router-sbom-"):
+		return semver.Compare(version, "v0.2.0-alpha.22") >= 0
+	}
+	return true
 }
 
 // UnlistedPlatformAsset returns an error when StrictPlatforms is set and one
@@ -141,7 +152,8 @@ func (p Product) UnlistedPlatformAsset(version string, names []string) error {
 	}
 	var res []*regexp.Regexp
 	for _, pattern := range append([]string{p.Asset}, p.ExtraFiles...) {
-		if !strings.Contains(pattern, "{platform}") {
+		// no platform, or not in this release
+		if !strings.Contains(pattern, "{platform}") || !shipped(pattern, version) {
 			continue
 		}
 		pattern = strings.ReplaceAll(pattern, "{bareVersion}", strings.TrimPrefix(version, "v"))
